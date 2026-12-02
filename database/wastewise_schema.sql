@@ -90,3 +90,48 @@ CREATE TABLE IF NOT EXISTS vehicles (
         vehicle_status IN ('AVAILABLE', 'IN_USE', 'MAINTENANCE')
     )
 );
+
+-- ROUTES TABLE
+CREATE TABLE IF NOT EXISTS routes (
+    route_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    route_name VARCHAR(100) NOT NULL,
+    ward_id BIGINT NOT NULL,
+    vehicle_id BIGINT NOT NULL,
+    driver_id BIGINT NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_route_ward
+        FOREIGN KEY (ward_id) REFERENCES wards(ward_id),
+
+    CONSTRAINT fk_route_vehicle
+        FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id),
+
+    CONSTRAINT fk_route_driver
+        FOREIGN KEY (driver_id) REFERENCES drivers(driver_id),
+
+    INDEX idx_route_ward (ward_id),
+    INDEX idx_route_vehicle_active (vehicle_id, is_active)
+);
+
+-- ROUTE AREAS TABLE
+CREATE TABLE IF NOT EXISTS route_areas (
+    route_area_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    route_id BIGINT NOT NULL,
+    area_id BIGINT NOT NULL,
+    stop_order INT NOT NULL,
+
+    CONSTRAINT fk_route_area_route
+        FOREIGN KEY (route_id) REFERENCES routes(route_id),
+
+    CONSTRAINT fk_route_area_area
+        FOREIGN KEY (area_id) REFERENCES areas(area_id),
+
+    CONSTRAINT uq_route_area
+        UNIQUE (route_id, area_id),
+
+    CONSTRAINT uq_route_stop_order
+        UNIQUE (route_id, stop_order),
+
+    INDEX idx_route_area_area (area_id)
+);
