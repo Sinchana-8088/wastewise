@@ -135,3 +135,37 @@ CREATE TABLE IF NOT EXISTS route_areas (
 
     INDEX idx_route_area_area (area_id)
 );
+
+-- =========================================
+-- 8. WEEKLY SCHEDULES TABLE
+-- =========================================
+
+CREATE TABLE IF NOT EXISTS weekly_schedules (
+    schedule_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    route_id BIGINT NOT NULL,
+    weekday VARCHAR(10) NOT NULL,
+    start_time TIME NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_route_weekday
+        UNIQUE (route_id, weekday),
+
+    CONSTRAINT fk_schedule_route
+        FOREIGN KEY (route_id)
+        REFERENCES routes(route_id),
+
+    CONSTRAINT chk_schedule_weekday
+        CHECK (
+            weekday IN (
+                'MONDAY',
+                'TUESDAY',
+                'WEDNESDAY',
+                'THURSDAY',
+                'FRIDAY',
+                'SATURDAY',
+                'SUNDAY'
+            )
+        )
+);
+
