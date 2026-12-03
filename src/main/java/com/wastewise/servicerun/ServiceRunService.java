@@ -17,6 +17,11 @@ import com.wastewise.route.RouteRepository;
 import com.wastewise.schedule.Schedule;
 import com.wastewise.schedule.ScheduleRepository;
 import com.wastewise.vehicle.VehicleRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+import com.wastewise.user.User;
+import com.wastewise.user.UserRepository;
 
 @Service
 public class ServiceRunService {
@@ -27,6 +32,7 @@ public class ServiceRunService {
     private final DriverRepository driverRepository;
     private final VehicleRepository vehicleRepository;
     private final ServiceRunEventRepository eventRepository;
+    private final UserRepository userRepository;
 
     private static final Set<String> VALID_STATUSES = Set.of(
         "PLANNED",
@@ -44,7 +50,8 @@ public class ServiceRunService {
             RouteRepository routeRepository,
             DriverRepository driverRepository,
             VehicleRepository vehicleRepository,
-            ServiceRunEventRepository eventRepository) {
+            ServiceRunEventRepository eventRepository,
+            UserRepository userRepository) {
 
         this.serviceRunRepository = serviceRunRepository;
         this.scheduleRepository = scheduleRepository;
@@ -52,6 +59,40 @@ public class ServiceRunService {
         this.driverRepository = driverRepository;
         this.vehicleRepository = vehicleRepository;
         this.eventRepository = eventRepository;
+        this.userRepository = userRepository;
+    }
+    private void validateDriverOwnership(Long driverId) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null
+                || !authentication.isAuthenticated()) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "User is not authenticated"
+            );
+        }
+
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "User account not found"
+                ));
+
+        Long loggedInDriverId = driverRepository.findByUserId(user.getUserId())
+                .map(driver -> driver.getDriverId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "No driver account is linked to this user"
+                ));
+
+        if (!loggedInDriverId.equals(driverId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You cannot access another driver's service runs"
+            );
+        }
     }
 
     // Get all service runs
@@ -59,6 +100,7 @@ public class ServiceRunService {
         return serviceRunRepository.findAll();
     }
     public List<ServiceRun> getDriverServiceRuns(Long driverId) {
+    validateDriverOwnership(driverId);
 
         // Check whether the driver exists
         driverRepository.findById(driverId)
@@ -70,7 +112,7 @@ public class ServiceRunService {
     }
  // Get one service run assigned to a particular driver
     public ServiceRun getDriverServiceRunById(Long driverId, Long serviceRunId) {
-
+    validateDriverOwnership(driverId);
         // Check whether the driver exists
         if (!driverRepository.existsById(driverId)) {
             throw new ResponseStatusException(

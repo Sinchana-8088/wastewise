@@ -11,6 +11,7 @@ public interface DriverRepository
     boolean existsByUserId(Long userId);
 
     boolean existsByLicenseNumber(String licenseNumber);
+    Optional<Driver> findByUserId(Long userId);
     Optional<Driver> findByDriverIdAndEmploymentStatus(
             Long driverId,
             String employmentStatus

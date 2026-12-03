@@ -1,6 +1,8 @@
 
 package com.wastewise.user;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -17,4 +19,7 @@ public interface UserRepository
 
     boolean existsByPhoneAndUserIdNot(
             String phone, Long userId);
+
+    // Find an existing account using its email
+    Optional<User> findByEmail(String email);
 }
