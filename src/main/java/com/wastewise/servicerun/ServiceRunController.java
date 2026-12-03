@@ -28,7 +28,43 @@ public class ServiceRunController {
     public List<ServiceRun> getAllServiceRuns() {
         return serviceRunService.getAllServiceRuns();
     }
+ // Get service runs assigned to a particular driver
+    @GetMapping("/driver/{driverId}")
+    public List<ServiceRun> getDriverServiceRuns(
+            @PathVariable Long driverId) {
 
+        return serviceRunService.getDriverServiceRuns(driverId);
+    }
+ // Get one service run assigned to a particular driver
+    @GetMapping("/driver/{driverId}/runs/{serviceRunId}")
+    public ServiceRun getDriverServiceRunById(
+            @PathVariable Long driverId,
+            @PathVariable Long serviceRunId) {
+
+        return serviceRunService.getDriverServiceRunById(
+                driverId, serviceRunId);
+    }
+ // Allow a driver to update timings for their assigned service run
+    @PatchMapping("/driver/{driverId}/runs/{serviceRunId}/times")
+    public ServiceRun updateDriverRunTimes(
+            @PathVariable Long driverId,
+            @PathVariable Long serviceRunId,
+            @RequestBody ServiceRunTimesRequest request) {
+
+        return serviceRunService.updateDriverRunTimes(
+                driverId, serviceRunId, request);
+    }
+ // Allow a driver to update the status of their assigned service run
+    @PatchMapping("/driver/{driverId}/runs/{serviceRunId}/status")
+    public ServiceRun updateDriverRunStatus(
+            @PathVariable Long driverId,
+            @PathVariable Long serviceRunId,
+            @RequestParam String runStatus) {
+
+        return serviceRunService.updateDriverRunStatus(
+                driverId, serviceRunId, runStatus);
+    }
+    
     // Get service run by ID
     @GetMapping("/{id}")
     public ServiceRun getServiceRunById(@PathVariable Long id) {

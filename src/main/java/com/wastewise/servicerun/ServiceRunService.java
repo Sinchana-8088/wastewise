@@ -58,6 +58,47 @@ public class ServiceRunService {
     public List<ServiceRun> getAllServiceRuns() {
         return serviceRunRepository.findAll();
     }
+    public List<ServiceRun> getDriverServiceRuns(Long driverId) {
+
+        // Check whether the driver exists
+        driverRepository.findById(driverId)
+                .orElseThrow(() -> new RuntimeException("Driver not found"));
+
+        // Get service runs assigned to this driver
+        return serviceRunRepository
+                .findByDriverIdOrderByServiceDateDescPlannedStartTimeAsc(driverId);
+    }
+ // Get one service run assigned to a particular driver
+    public ServiceRun getDriverServiceRunById(Long driverId, Long serviceRunId) {
+
+        // Check whether the driver exists
+        if (!driverRepository.existsById(driverId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Driver not found"
+            );
+        }
+
+        // Find the service run only if it belongs to this driver
+        return serviceRunRepository
+                .findByServiceRunIdAndDriverId(serviceRunId, driverId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Service run not found for this driver"
+                ));
+    }
+ // Allow a driver to update timings only for their assigned service run
+    public ServiceRun updateDriverRunTimes(
+            Long driverId,
+            Long serviceRunId,
+            ServiceRunTimesRequest request) {
+
+        // Verify that this service run belongs to the driver
+        getDriverServiceRunById(driverId, serviceRunId);
+
+        // Reuse the existing timing validation and update logic
+        return updateRunTimes(serviceRunId, request);
+    }
 
     // Get one service run
     public ServiceRun getServiceRunById(Long id) {
@@ -205,6 +246,43 @@ public ServiceRun updateRunStatus(Long id, String runStatus) {
     return serviceRunRepository.save(run);
 }
 
+public ServiceRun updateDriverRunStatus(
+        Long driverId,
+        Long serviceRunId,
+        String runStatus) {
+
+    // Check whether this service run belongs to the driver
+    ServiceRun run = getDriverServiceRunById(driverId, serviceRunId);
+
+    if (runStatus == null || runStatus.isBlank()) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Service run status is required"
+        );
+    }
+
+    String newStatus = runStatus.trim().toUpperCase();
+
+    String currentStatus = run.getRunStatus();
+
+    boolean allowed = switch (currentStatus) {
+        case "READY" -> "IN_PROGRESS".equals(newStatus);
+        case "IN_PROGRESS" -> "COMPLETED".equals(newStatus);
+        default -> false;
+    };
+
+    if (!allowed) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Driver cannot change service run status from "
+                        + currentStatus + " to " + newStatus
+        );
+    }
+
+    run.setRunStatus(newStatus);
+
+    return serviceRunRepository.save(run);
+}
 
     // Update actual departure and collection times
 

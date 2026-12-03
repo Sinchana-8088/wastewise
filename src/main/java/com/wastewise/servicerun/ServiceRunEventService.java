@@ -102,4 +102,22 @@ public class ServiceRunEventService {
 
         return eventRepository.save(event);
     }
+ // Allow a driver to report events only for their assigned service run
+    @Transactional
+    public ServiceRunEvent createDriverEvent(
+            Long driverId,
+            Long serviceRunId,
+            ServiceRunEventRequest request) {
+
+        // Verify that the service run belongs to this driver
+        serviceRunRepository
+            .findByServiceRunIdAndDriverId(serviceRunId, driverId)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Service run not found for this driver"
+            ));
+
+        // Reuse existing event validation and recording logic
+        return createEvent(serviceRunId, request);
+    }
 }

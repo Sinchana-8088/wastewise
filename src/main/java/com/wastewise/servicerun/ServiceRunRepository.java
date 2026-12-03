@@ -1,3 +1,4 @@
+
 package com.wastewise.servicerun;
 
 import java.time.LocalDate;
@@ -8,20 +9,17 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ServiceRunRepository
-        extends JpaRepository<ServiceRun, Long> {
+public interface ServiceRunRepository extends JpaRepository<ServiceRun, Long> {
 
-    boolean existsByScheduleIdAndServiceDate(
-        Long scheduleId,
-        LocalDate serviceDate
-    );
+    boolean existsByScheduleIdAndServiceDate(Long scheduleId, LocalDate serviceDate);
 
-    Optional<ServiceRun> findByScheduleIdAndServiceDate(
-        Long scheduleId,
-        LocalDate serviceDate
-    );
+    Optional<ServiceRun> findByScheduleIdAndServiceDate(Long scheduleId, LocalDate serviceDate);
 
-    List<ServiceRun> findByServiceDateOrderByServiceRunIdAsc(
-        LocalDate serviceDate
-    );
+    List<ServiceRun> findByServiceDateOrderByServiceRunIdAsc(LocalDate serviceDate);
+
+    // Find all daily service runs assigned to a particular driver
+    List<ServiceRun> findByDriverIdOrderByServiceDateDescPlannedStartTimeAsc(Long driverId);
+ // Find a specific service run assigned to a particular driver
+    Optional<ServiceRun> findByServiceRunIdAndDriverId(
+            Long serviceRunId, Long driverId);
 }
