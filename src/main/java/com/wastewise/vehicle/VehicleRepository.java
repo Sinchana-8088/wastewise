@@ -1,12 +1,13 @@
 
 package com.wastewise.vehicle;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface VehicleRepository
-        extends JpaRepository<Vehicle, Long> {
+public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
 
     boolean existsByRegistrationNumber(String registrationNumber);
 
@@ -17,4 +18,7 @@ public interface VehicleRepository
 
     boolean existsByAssignedDriverIdAndVehicleIdNot(
             Long assignedDriverId, Long vehicleId);
+
+    Optional<Vehicle> findByVehicleIdAndVehicleStatus(
+            Long vehicleId, String vehicleStatus);
 }

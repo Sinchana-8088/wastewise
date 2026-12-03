@@ -169,3 +169,79 @@ CREATE TABLE IF NOT EXISTS weekly_schedules (
         )
 );
 
+-- =========================================
+-- 9. DAILY SERVICE RUNS TABLE
+-- =========================================
+
+CREATE TABLE IF NOT EXISTS service_runs (
+    service_run_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    schedule_id BIGINT NOT NULL,
+    service_date DATE NOT NULL,
+    driver_id BIGINT NOT NULL,
+    vehicle_id BIGINT NOT NULL,
+    planned_start_time TIME NOT NULL,
+    actual_departure_time TIME,
+    actual_start_time TIME,
+    actual_end_time TIME,
+    run_status VARCHAR(20) NOT NULL DEFAULT 'PLANNED',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_schedule_service_date
+        UNIQUE (schedule_id, service_date),
+
+    CONSTRAINT fk_service_run_schedule
+        FOREIGN KEY (schedule_id)
+        REFERENCES weekly_schedules(schedule_id),
+
+    CONSTRAINT fk_service_run_driver
+        FOREIGN KEY (driver_id)
+        REFERENCES drivers(driver_id),
+
+    CONSTRAINT fk_service_run_vehicle
+        FOREIGN KEY (vehicle_id)
+        REFERENCES vehicles(vehicle_id),
+
+    CONSTRAINT chk_service_run_status
+        CHECK (
+            run_status IN (
+                'PLANNED', 'READY', 'DELAYED',
+                'IN_PROGRESS', 'COMPLETED',
+                'DISRUPTED', 'CANCELLED'
+            )
+        )
+);
+
+-- =========================================
+-- 10. SERVICE RUN EVENTS TABLE
+-- =========================================
+
+CREATE TABLE IF NOT EXISTS service_run_events (
+    event_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    service_run_id BIGINT NOT NULL,
+    event_type VARCHAR(40) NOT NULL,
+    description VARCHAR(500) NOT NULL,
+    reported_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_event_service_run
+        FOREIGN KEY (service_run_id)
+        REFERENCES service_runs(service_run_id),
+
+    CONSTRAINT chk_service_event_type
+        CHECK (
+            event_type IN (
+                'VEHICLE_BREAKDOWN',
+                'DRIVER_DELAY',
+                'VEHICLE_DEPARTURE_DELAY',
+                'OFFICE_DELAY',
+                'VEHICLE_REPLACED',
+                'DRIVER_REPLACED',
+                'OTHER'
+            )
+        ),
+
+    INDEX idx_service_event_run (service_run_id),
+    INDEX idx_service_event_reported (reported_at)
+);

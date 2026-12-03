@@ -1,0 +1,105 @@
+package com.wastewise.servicerun;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class ServiceRunEventService {
+
+    private final ServiceRunEventRepository eventRepository;
+    private final ServiceRunRepository serviceRunRepository;
+
+    private static final Set<String> VALID_EVENT_TYPES = Set.of(
+        "VEHICLE_BREAKDOWN",
+        "DRIVER_DELAY",
+        "VEHICLE_DEPARTURE_DELAY",
+        "OFFICE_DELAY",
+        "VEHICLE_REPLACED",
+        "DRIVER_REPLACED",
+        "OTHER"
+    );
+
+    public ServiceRunEventService(
+            ServiceRunEventRepository eventRepository,
+            ServiceRunRepository serviceRunRepository) {
+
+        this.eventRepository = eventRepository;
+        this.serviceRunRepository = serviceRunRepository;
+    }
+
+    // Get all events for a daily service run
+    public List<ServiceRunEvent> getEventsByServiceRunId(Long serviceRunId) {
+
+        if (!serviceRunRepository.existsById(serviceRunId)) {
+            throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Service run not found"
+            );
+        }
+
+        return eventRepository
+            .findByServiceRunIdOrderByReportedAtAsc(serviceRunId);
+    }
+
+    // Record a delay, breakdown or other operational event
+    @Transactional
+    public ServiceRunEvent createEvent(
+            Long serviceRunId,
+            ServiceRunEventRequest request) {
+
+        if (request == null
+                || request.eventType() == null
+                || request.description() == null
+                || request.description().isBlank()) {
+
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Event type and description are required"
+            );
+        }
+
+        ServiceRun run = serviceRunRepository.findById(serviceRunId)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Service run not found"
+            ));
+
+        String eventType = request.eventType().trim().toUpperCase();
+
+        if (!VALID_EVENT_TYPES.contains(eventType)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Invalid service run event type"
+            );
+        }
+
+        ServiceRunEvent event = new ServiceRunEvent();
+
+        event.setServiceRunId(serviceRunId);
+        event.setEventType(eventType);
+        event.setDescription(request.description().trim());
+        event.setReportedAt(LocalDateTime.now());
+
+        // Update daily run status based on the event
+        if (eventType.equals("VEHICLE_BREAKDOWN")) {
+            run.setRunStatus("DISRUPTED");
+            serviceRunRepository.save(run);
+        }
+
+        if (eventType.equals("DRIVER_DELAY")
+                || eventType.equals("VEHICLE_DEPARTURE_DELAY")
+                || eventType.equals("OFFICE_DELAY")) {
+
+            run.setRunStatus("DELAYED");
+            serviceRunRepository.save(run);
+        }
+
+        return eventRepository.save(event);
+    }
+}

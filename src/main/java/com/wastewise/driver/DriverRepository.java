@@ -3,7 +3,7 @@ package com.wastewise.driver;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
+import java.util.Optional;
 @Repository
 public interface DriverRepository
         extends JpaRepository<Driver, Long> {
@@ -11,4 +11,8 @@ public interface DriverRepository
     boolean existsByUserId(Long userId);
 
     boolean existsByLicenseNumber(String licenseNumber);
+    Optional<Driver> findByDriverIdAndEmploymentStatus(
+            Long driverId,
+            String employmentStatus
+    );
 }
