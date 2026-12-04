@@ -16,57 +16,45 @@ import com.wastewise.auth.JwtAuthenticationFilter;
 @Configuration
 public class SecurityConfig {
 
-    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+	private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
-        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-    }
+	public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+		this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+	}
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http
-            .csrf(csrf -> csrf.disable())
-            .cors(Customizer.withDefaults())
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            )
-            .exceptionHandling(exception -> exception
-                .authenticationEntryPoint(
-                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
-                )
-            )
-            .authorizeHttpRequests(auth -> auth
+		http.csrf(csrf -> csrf.disable()).cors(Customizer.withDefaults())
+				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+				.exceptionHandling(exception -> exception
+						.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+				.authorizeHttpRequests(auth -> auth
 
-                // Authentication endpoints
-                .requestMatchers("/api/auth/**", "/error").permitAll()
+						// Authentication endpoints
+						.requestMatchers("/api/auth/**", "/error").permitAll()
 
-                // Driver-specific service-run operations
-                .requestMatchers("/api/service-runs/driver/**").hasRole("DRIVER")
+						// Public citizen registration
+						.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/citizens/register").permitAll()
 
-                // Admin-only management endpoints
-                .requestMatchers(
-                    "/api/users/**",
-                    "/api/wards/**",
-                    "/api/areas/**",
-                    "/api/drivers/**",
-                    "/api/vehicles/**",
-                    "/api/routes/**",
-                    "/api/schedules/**",
-                    "/api/service-runs/**"
-                ).hasRole("ADMIN")
+						// Citizen profile endpoints
+						.requestMatchers(org.springframework.http.HttpMethod.GET, "/api/citizens/me").hasRole("CITIZEN")
 
-                // Deny any endpoint not explicitly permitted
-                .anyRequest().denyAll()
-            )
-            .formLogin(form -> form.disable())
-            .httpBasic(basic -> basic.disable())
-            .addFilterBefore(
-                jwtAuthenticationFilter,
-                UsernamePasswordAuthenticationFilter.class
-            );
+						.requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/citizens/me").hasRole("CITIZEN")
 
-        return http.build();
-    }
+						// Driver-specific service-run operations
+						.requestMatchers("/api/service-runs/driver/**").hasRole("DRIVER")
+
+						// Admin-only management endpoints
+						.requestMatchers("/api/users/**", "/api/wards/**", "/api/areas/**", "/api/drivers/**",
+								"/api/vehicles/**", "/api/routes/**", "/api/schedules/**", "/api/service-runs/**")
+						.hasRole("ADMIN")
+
+						// Deny any endpoint not explicitly permitted
+						.anyRequest().denyAll())
+				.formLogin(form -> form.disable()).httpBasic(basic -> basic.disable())
+				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+		return http.build();
+	}
 }
