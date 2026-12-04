@@ -49,6 +49,15 @@ public class SecurityConfig {
 						.requestMatchers("/api/users/**", "/api/wards/**", "/api/areas/**", "/api/drivers/**",
 								"/api/vehicles/**", "/api/routes/**", "/api/schedules/**", "/api/service-runs/**")
 						.hasRole("ADMIN")
+						// Complaint endpoints
+						.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/complaints")
+								.hasRole("CITIZEN")
+						.requestMatchers(org.springframework.http.HttpMethod.GET, "/api/complaints/me")
+								.hasRole("CITIZEN")
+						.requestMatchers(org.springframework.http.HttpMethod.GET, "/api/complaints")
+								.hasRole("ADMIN")
+						.requestMatchers(org.springframework.http.HttpMethod.PATCH, "/api/complaints/*")
+								.hasRole("ADMIN")
 
 						// Deny any endpoint not explicitly permitted
 						.anyRequest().denyAll())
