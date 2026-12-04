@@ -19,7 +19,16 @@ public interface ServiceRunRepository extends JpaRepository<ServiceRun, Long> {
 
     // Find all daily service runs assigned to a particular driver
     List<ServiceRun> findByDriverIdOrderByServiceDateDescPlannedStartTimeAsc(Long driverId);
- // Find a specific service run assigned to a particular driver
+    // Find a specific service run assigned to a particular driver
     Optional<ServiceRun> findByServiceRunIdAndDriverId(
             Long serviceRunId, Long driverId);
+    Optional<ServiceRun> findFirstByDriverIdAndVehicleIdAndRunStatusAndServiceDate(
+            Long driverId,
+            Long vehicleId,
+            String runStatus,
+            LocalDate serviceDate);
+    Optional<ServiceRun> findByScheduleIdAndServiceDateAndRunStatus(
+            Long scheduleId,
+            LocalDate serviceDate,
+            String runStatus);
 }

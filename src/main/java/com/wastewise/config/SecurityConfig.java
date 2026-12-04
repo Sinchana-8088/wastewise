@@ -42,6 +42,14 @@ public class SecurityConfig {
 
 						.requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/citizens/me").hasRole("CITIZEN")
 
+						// Driver GPS submission endpoint
+						.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/tracking/location")
+						.hasRole("DRIVER")
+
+						// Citizen live vehicle tracking endpoint
+						.requestMatchers(org.springframework.http.HttpMethod.GET, "/api/tracking/live")
+						.hasRole("CITIZEN")
+
 						// Driver-specific service-run operations
 						.requestMatchers("/api/service-runs/driver/**").hasRole("DRIVER")
 
@@ -49,18 +57,21 @@ public class SecurityConfig {
 						.requestMatchers("/api/users/**", "/api/wards/**", "/api/areas/**", "/api/drivers/**",
 								"/api/vehicles/**", "/api/routes/**", "/api/schedules/**", "/api/service-runs/**")
 						.hasRole("ADMIN")
+
 						// Complaint endpoints
-						.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/complaints")
-								.hasRole("CITIZEN")
+						.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/complaints").hasRole("CITIZEN")
+
 						.requestMatchers(org.springframework.http.HttpMethod.GET, "/api/complaints/me")
-								.hasRole("CITIZEN")
-						.requestMatchers(org.springframework.http.HttpMethod.GET, "/api/complaints")
-								.hasRole("ADMIN")
+						.hasRole("CITIZEN")
+
+						.requestMatchers(org.springframework.http.HttpMethod.GET, "/api/complaints").hasRole("ADMIN")
+
 						.requestMatchers(org.springframework.http.HttpMethod.PATCH, "/api/complaints/*")
-								.hasRole("ADMIN")
+						.hasRole("ADMIN")
 
 						// Deny any endpoint not explicitly permitted
 						.anyRequest().denyAll())
+
 				.formLogin(form -> form.disable()).httpBasic(basic -> basic.disable())
 				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

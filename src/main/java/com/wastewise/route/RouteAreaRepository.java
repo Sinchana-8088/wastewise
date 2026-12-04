@@ -10,6 +10,7 @@ public interface RouteAreaRepository
         extends JpaRepository<RouteArea, Long> {
 
     List<RouteArea> findByRouteIdOrderByStopOrderAsc(Long routeId);
+    List<RouteArea> findByAreaId(Long areaId);
 
     void deleteByRouteId(Long routeId);
 }

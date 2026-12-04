@@ -15,6 +15,7 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
             String registrationNumber, Long vehicleId);
 
     boolean existsByAssignedDriverId(Long assignedDriverId);
+    Optional<Vehicle> findByAssignedDriverId(Long assignedDriverId);
 
     boolean existsByAssignedDriverIdAndVehicleIdNot(
             Long assignedDriverId, Long vehicleId);
