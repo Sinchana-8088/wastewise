@@ -6,7 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ComplaintRepository extends JpaRepository<Complaint, Long> {
 
-    List<Complaint> findByUserIdOrderByCreatedAtDesc(Long userId);
+	List<Complaint> findByUserIdOrderByCreatedAtDesc(Long userId);
 
-    List<Complaint> findAllByOrderByCreatedAtDesc();
+	List<Complaint> findAllByOrderByCreatedAtDesc();
+	
+	long countByStatus(String status);
 }

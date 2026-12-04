@@ -55,7 +55,8 @@ public class SecurityConfig {
 
 						// Admin-only management endpoints
 						.requestMatchers("/api/users/**", "/api/wards/**", "/api/areas/**", "/api/drivers/**",
-								"/api/vehicles/**", "/api/routes/**", "/api/schedules/**", "/api/service-runs/**")
+								"/api/vehicles/**", "/api/routes/**", "/api/schedules/**", "/api/service-runs/**",
+								"/api/dashboard/**")
 						.hasRole("ADMIN")
 
 						// Complaint endpoints
