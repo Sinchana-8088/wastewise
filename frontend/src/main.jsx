@@ -9,7 +9,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import './styles/global/index.css'
-import './styles/home/home.css'
+import './styles/home/Home.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
