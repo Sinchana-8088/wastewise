@@ -1,0 +1,684 @@
+
+/* =========================================
+   WASTEWISE - RESPONSIVE HOMEPAGE
+   Laptop | Tablet | Mobile
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.ww-home {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #0b0e0c;
+  color: #f4f7f4;
+  font-family: Arial, sans-serif;
+  text-align: left;
+}
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.ww-navbar {
+  min-height: 76px;
+  padding: 12px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #101512;
+  border-bottom: 1px solid #242d27;
+}
+
+.ww-brand {
+  color: #f5f7f5;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.ww-brand:hover {
+  color: #ffffff;
+}
+
+.ww-brand-icon {
+  color: #78dc98;
+  font-size: 32px;
+}
+
+.ww-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.ww-nav-links a {
+  color: #b9c2bb;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+.ww-nav-links a:hover {
+  color: #7ee09d;
+}
+
+.ww-nav-links .ww-nav-login {
+  background: #71d891;
+  color: #102016;
+  padding: 11px 22px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SECONDARY NAVIGATION
+========================================= */
+
+.ww-subnav {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  padding: 10px 7%;
+  background: #0d110e;
+  border-bottom: 1px solid #222b25;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ww-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.ww-subnav a {
+  color: #849188;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+.ww-subnav a:hover {
+  color: #7ee09d;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.ww-hero {
+  min-height: 570px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 75px 9%;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 50%,
+      #25442e 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 65% 90%,
+      #172b1d 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      110deg,
+      #101612,
+      #17231a 60%,
+      #0b100d
+    );
+}
+
+.ww-hero::before {
+  content: "♻";
+  position: absolute;
+  right: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(180px, 28vw, 340px);
+  color: rgba(119, 218, 148, 0.07);
+  pointer-events: none;
+}
+
+.ww-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 13, 9, 0.65),
+    transparent
+  );
+}
+
+.ww-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 690px;
+}
+
+.ww-eyebrow {
+  color: #86dda0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.ww-eyebrow span,
+.ww-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #75db94;
+  margin-right: 9px;
+}
+
+.ww-hero h1 {
+  color: #ffffff;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.ww-hero h1 span {
+  color: #79db98;
+}
+
+.ww-description {
+  color: #c0ccc2;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 550px;
+  margin-top: 25px;
+}
+
+.ww-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.ww-primary-btn,
+.ww-secondary-btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.ww-primary-btn {
+  background: #79db98;
+  color: #102016;
+}
+
+.ww-primary-btn span {
+  margin-left: 12px;
+}
+
+.ww-secondary-btn {
+  border: 1px solid #65796a;
+  color: #f0f5f0;
+}
+
+.ww-primary-btn:hover {
+  background: #98edb0;
+  color: #102016;
+}
+
+.ww-secondary-btn:hover {
+  background: #26372b;
+  color: white;
+}
+
+.ww-hero-note {
+  margin-top: 45px;
+  color: #a6b5a9;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.ww-live-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.ww-hero-bottom {
+  position: absolute;
+  bottom: 22px;
+  left: 9%;
+  right: 9%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #829187;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   ROLE SELECTION SECTION
+========================================= */
+
+.ww-features {
+  width: 100%;
+  padding: 75px 8%;
+  background: #0d110e;
+}
+
+.ww-section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ww-section-heading > span {
+  color: #7edb98;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ww-section-heading h2 {
+  color: white;
+  font-size: clamp(27px, 4vw, 35px);
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.ww-section-heading p {
+  color: #929f95;
+  font-size: 15px;
+}
+
+.ww-role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.ww-role-card {
+  min-width: 0;
+  padding: 30px;
+  background: #151c17;
+  border: 1px solid #28352c;
+  border-radius: 10px;
+  transition: 0.25s ease;
+}
+
+.ww-role-card:hover {
+  transform: translateY(-5px);
+  border-color: #70d891;
+  background: #19251c;
+}
+
+.ww-role-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #233b29;
+  color: #81e19e;
+  border-radius: 10px;
+  font-size: 27px;
+}
+
+.ww-role-card h3 {
+  color: #f3f7f3;
+  margin-top: 23px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ww-role-card p {
+  color: #a5b1a8;
+  line-height: 1.7;
+  font-size: 14px;
+  min-height: 72px;
+}
+
+.ww-role-card a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #7ee09d;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ww-role-card a span {
+  margin-left: 8px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.ww-footer {
+  width: 100%;
+  background: #090d0a;
+  border-top: 1px solid #253027;
+  padding: 30px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.ww-footer p,
+.ww-footer > span {
+  color: #87948a;
+  font-size: 12px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 992px) {
+
+  .ww-navbar {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .ww-nav-links {
+    gap: 18px;
+  }
+
+  .ww-subnav {
+    padding-left: 5%;
+    padding-right: 5%;
+    gap: 25px;
+  }
+
+  .ww-hero {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .ww-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ww-role-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .ww-navbar {
+    min-height: 68px;
+    padding: 12px 5%;
+    gap: 10px;
+  }
+
+  .ww-brand {
+    font-size: 21px;
+  }
+
+  .ww-brand-icon {
+    font-size: 27px;
+  }
+
+  .ww-nav-links {
+    gap: 10px;
+  }
+
+  .ww-nav-links a {
+    font-size: 12px;
+  }
+
+  .ww-nav-links a:first-child,
+  .ww-nav-links a:nth-child(2) {
+    display: none;
+  }
+
+  .ww-nav-links .ww-nav-login {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+
+  .ww-subnav {
+    min-height: 43px;
+    padding: 10px 5%;
+    gap: 24px;
+  }
+
+  .ww-subnav a {
+    font-size: 9px;
+  }
+
+  .ww-hero {
+    min-height: 590px;
+    padding: 65px 7% 90px;
+    align-items: center;
+  }
+
+  .ww-hero::before {
+    font-size: 190px;
+    right: -35px;
+    top: 70%;
+    opacity: 0.8;
+  }
+
+  .ww-hero-overlay {
+    background: rgba(8, 13, 9, 0.38);
+  }
+
+  .ww-hero-content {
+    max-width: 100%;
+  }
+
+  .ww-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .ww-hero h1 {
+    font-size: clamp(39px, 10vw, 52px);
+    letter-spacing: -1.5px;
+    line-height: 1.12;
+  }
+
+  .ww-description {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+
+  .ww-hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 27px;
+  }
+
+  .ww-primary-btn,
+  .ww-secondary-btn {
+    width: 100%;
+    min-height: 50px;
+    font-size: 14px;
+  }
+
+  .ww-hero-note {
+    margin-top: 30px;
+    font-size: 9px;
+    line-height: 1.7;
+  }
+
+  .ww-hero-bottom {
+    left: 7%;
+    right: 7%;
+    bottom: 18px;
+    font-size: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ww-features {
+    padding: 55px 6%;
+  }
+
+  .ww-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .ww-section-heading > span {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .ww-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .ww-section-heading p {
+    font-size: 13px;
+  }
+
+  .ww-role-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .ww-role-card,
+  .ww-role-card:last-child {
+    grid-column: auto;
+    padding: 25px;
+  }
+
+  .ww-role-card h3 {
+    font-size: 20px;
+    margin-top: 18px;
+  }
+
+  .ww-role-card p {
+    min-height: auto;
+    font-size: 14px;
+  }
+
+  .ww-footer {
+    padding: 27px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .ww-footer .ww-brand {
+    font-size: 22px;
+  }
+
+  .ww-footer p,
+  .ww-footer > span {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+}
+
+/* =========================================
+   VERY SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .ww-brand {
+    font-size: 18px;
+  }
+
+  .ww-nav-links .ww-nav-login {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .ww-hero h1 {
+    font-size: 36px;
+  }
+
+  .ww-hero {
+    min-height: 560px;
+  }
+
+  .ww-hero-bottom {
+    font-size: 7px;
+  }
+
+}
+
+/* Language selector */
+.ww-language-switch {
+  background-color: #141e18;
+  color: #72dc98;
+  border: 1px solid rgba(114, 220, 152, 0.45);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  max-width: 120px;
+}
+
+.ww-language-switch:focus {
+  border-color: #72dc98;
+  box-shadow: 0 0 0 2px rgba(114, 220, 152, 0.15);
+}
+
+.ww-language-switch option {
+  background: #101813;
+  color: #ffffff;
+}
+
+/* Responsive navigation */
+@media (max-width: 768px) {
+  .ww-navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ww-nav-links {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ww-language-switch {
+    padding: 8px;
+    font-size: 13px;
+  }
+}

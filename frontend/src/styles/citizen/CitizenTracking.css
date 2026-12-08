@@ -1,0 +1,256 @@
+.citizen-tracking-page {
+    width: 100%;
+    color: #e8f5ec;
+    padding-bottom: 25px;
+}
+
+.citizen-tracking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.citizen-tracking-header h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: #ffffff;
+}
+
+.citizen-tracking-header p {
+    color: #a6b9aa;
+    margin: 0;
+    font-size: 14px;
+}
+
+.tracking-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tracking-status.online {
+    background: rgba(34, 197, 94, 0.13);
+    color: #4ade80;
+}
+
+.tracking-status.offline {
+    background: rgba(234, 179, 8, 0.12);
+    color: #facc15;
+}
+
+.tracking-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.tracking-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.tracking-info-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #101d16;
+    border: 1px solid #263d2e;
+    border-radius: 14px;
+}
+
+.tracking-info-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1b3525;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.tracking-info-card span {
+    display: block;
+    color: #9db1a2;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.tracking-info-card h3 {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.citizen-tracking-map-card {
+    position: relative;
+    background: #101d16;
+    border: 1px solid #263d2e;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.tracking-map-heading {
+    margin-bottom: 16px;
+}
+
+.tracking-map-heading h3 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.tracking-map-heading p {
+    color: #9db1a2;
+    font-size: 13px;
+    margin: 0;
+}
+
+.citizen-tracking-map {
+    width: 100%;
+    height: 430px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #dce8df;
+    z-index: 1;
+}
+
+.vehicle-marker-container {
+    background: transparent;
+    border: none;
+}
+
+.vehicle-marker {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #16a34a;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    font-size: 21px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tracking-message {
+    text-align: center;
+    padding: 15px;
+    color: #c4d5c9;
+    font-size: 14px;
+}
+
+.unavailable-message {
+    margin-top: 15px;
+    padding: 20px;
+    background: #19291f;
+    border: 1px solid #354c3b;
+    border-radius: 10px;
+}
+
+.unavailable-message > span {
+    font-size: 27px;
+}
+
+.unavailable-message h4 {
+    color: #facc15;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.unavailable-message p {
+    color: #b5c7ba;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.tracking-update-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    background: #101d16;
+    border: 1px solid #263d2e;
+    border-radius: 14px;
+}
+
+.tracking-update-label {
+    display: block;
+    color: #9db1a2;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.tracking-update-card h4 {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.tracking-refresh-info {
+    color: #8fa897;
+    font-size: 12px;
+}
+
+.tracking-refresh-info span {
+    color: #4ade80;
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+@media (max-width: 768px) {
+    .citizen-tracking-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tracking-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .citizen-tracking-map {
+        height: 350px;
+    }
+
+    .tracking-update-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .citizen-tracking-header h2 {
+        font-size: 21px;
+    }
+
+    .citizen-tracking-map-card {
+        padding: 13px;
+    }
+
+    .citizen-tracking-map {
+        height: 300px;
+    }
+
+    .tracking-info-card {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,259 @@
+.driver-management {
+	min-height: 100vh;
+	padding: 28px;
+	color: #e5e7eb;
+}
+
+.driver-page-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 25px;
+}
+
+.driver-page-header h2 {
+	color: #ffffff;
+	font-size: 27px;
+	font-weight: 700;
+	margin-bottom: 6px;
+}
+
+.driver-page-header p {
+	color: #9ca3af;
+	margin: 0;
+}
+
+.driver-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+	margin-bottom: 25px;
+}
+
+.driver-stat-card {
+	background: #171f1b;
+	border: 1px solid #29382f;
+	border-radius: 12px;
+	padding: 20px;
+}
+
+.driver-stat-card span {
+	color: #a7b4aa;
+	font-size: 14px;
+}
+
+.driver-stat-card h3 {
+	color: #4ade80;
+	font-size: 30px;
+	font-weight: 700;
+	margin: 10px 0 0;
+}
+
+.driver-form-card, .driver-table-card {
+	background: #171f1b;
+	border: 1px solid #29382f;
+	border-radius: 12px;
+	padding: 24px;
+	margin-bottom: 25px;
+}
+
+.driver-form-card h4, .driver-table-card h4 {
+	color: #ffffff;
+	font-size: 19px;
+	font-weight: 600;
+	margin-bottom: 22px;
+}
+
+.driver-form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+	margin-bottom: 18px;
+}
+
+.driver-form-grid label {
+	display: block;
+	color: #d1d5db;
+	font-size: 14px;
+	font-weight: 500;
+	margin-bottom: 8px;
+}
+
+.driver-form-grid .form-control {
+	background: #0f1712;
+	border: 1px solid #37483c;
+	color: #ffffff;
+	min-height: 43px;
+}
+
+.driver-form-grid .form-control:focus {
+	background: #0f1712;
+	border-color: #4ade80;
+	color: #ffffff;
+	box-shadow: 0 0 0 0.2rem rgba(74, 222, 128, 0.15);
+}
+
+.driver-form-grid input[type="date"] {
+	color-scheme: dark;
+}
+
+.driver-form-grid small {
+	display: block;
+	color: #9ca3af;
+	margin-top: 6px;
+	font-size: 12px;
+}
+
+.driver-form-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+	flex-wrap: wrap;
+}
+
+.driver-form-actions .btn {
+	padding: 9px 18px;
+	font-weight: 500;
+}
+
+.driver-form-note {
+	display: block;
+	color: #9ca3af;
+	margin-top: 16px;
+	line-height: 1.6;
+}
+
+.driver-table-card .table-responsive {
+	width: 100%;
+}
+
+.driver-table {
+	margin-bottom: 0;
+	color: #e5e7eb;
+	vertical-align: middle;
+}
+
+.driver-table thead th {
+	background: #202c24;
+	color: #a7f3d0;
+	border-color: #37483c;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	padding: 14px;
+}
+
+.driver-table tbody td {
+	background: #171f1b;
+	color: #e5e7eb;
+	border-color: #29382f;
+	padding: 14px;
+	font-size: 13px;
+}
+
+.driver-table tbody tr:hover td {
+	background: #202c24;
+}
+
+.driver-status {
+	display: inline-block;
+	padding: 5px 10px;
+	border-radius: 20px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.driver-status.active {
+	background: rgba(34, 197, 94, 0.15);
+	color: #4ade80;
+}
+
+.driver-status.inactive {
+	background: rgba(239, 68, 68, 0.15);
+	color: #f87171;
+}
+
+.driver-action-buttons {
+	display: flex;
+	gap: 7px;
+	flex-wrap: wrap;
+}
+
+
+.driver-action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.driver-action-buttons .btn {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 7px;
+  transition: all 0.2s ease;
+}
+
+/* Edit button */
+.driver-action-buttons .btn-primary {
+  background: #173d2b;
+  border: 1px solid #28764b;
+  color: #86efac;
+}
+
+.driver-action-buttons .btn-primary:hover {
+  background: #22613d;
+  border-color: #4ade80;
+  color: #ffffff;
+}
+
+/* Deactivate button */
+.driver-action-buttons .btn-danger {
+  background: #382020;
+  border: 1px solid #754040;
+  color: #fca5a5;
+}
+
+.driver-action-buttons .btn-danger:hover {
+  background: #542727;
+  border-color: #ef7777;
+  color: #ffffff;
+}
+
+/* Activate button */
+.driver-action-buttons .btn-success {
+  background: #173d2b;
+  border: 1px solid #28764b;
+  color: #86efac;
+}
+
+.driver-action-buttons .btn-success:hover {
+  background: #22613d;
+  border-color: #4ade80;
+  color: #ffffff;
+}
+
+
+.driver-management .alert {
+	border-radius: 8px;
+}
+
+@media ( max-width : 768px) {
+	.driver-management {
+		padding: 16px;
+	}
+	.driver-stats {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+	.driver-form-grid {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+	.driver-form-card, .driver-table-card {
+		padding: 16px;
+	}
+	.driver-page-header h2 {
+		font-size: 23px;
+	}
+}

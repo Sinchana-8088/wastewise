@@ -1,0 +1,371 @@
+.ww-area-page {
+	color: #e8f2eb;
+	padding: 8px 4px 30px;
+}
+
+.ww-area-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.ww-area-eyebrow {
+	color: #80c99a;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 2px;
+}
+
+.ww-area-heading h1 {
+	color: #f2faf4;
+	font-size: 30px;
+	font-weight: 700;
+	margin: 8px 0;
+}
+
+.ww-area-heading p, .ww-area-table-heading p, .ww-area-form-heading p {
+	color: #91a99a;
+	font-size: 14px;
+	margin: 0;
+}
+
+.ww-area-add-btn, .ww-area-save-btn {
+	background: #4caf70;
+	color: #071a0e;
+	border: none;
+	border-radius: 9px;
+	padding: 11px 19px;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+.ww-area-add-btn:hover, .ww-area-save-btn:hover {
+	background: #65c987;
+}
+
+.ww-area-add-btn:disabled, .ww-area-save-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.ww-area-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.ww-area-stat-card {
+	background: #10251a;
+	border: 1px solid #244632;
+	border-radius: 13px;
+	padding: 20px;
+}
+
+.ww-area-stat-card span {
+	display: block;
+	color: #9bb5a3;
+	font-size: 13px;
+	margin-bottom: 10px;
+}
+
+.ww-area-stat-card strong {
+	color: #f0fff4;
+	font-size: 28px;
+	font-weight: 700;
+}
+
+.ww-area-alert {
+	padding: 13px 16px;
+	border-radius: 9px;
+	margin-bottom: 18px;
+	font-size: 14px;
+}
+
+.ww-area-alert.error {
+	background: #3a1d20;
+	border: 1px solid #824148;
+	color: #ffc4c8;
+}
+
+.ww-area-alert.success {
+	background: #153d27;
+	border: 1px solid #34794e;
+	color: #a8efbd;
+}
+
+.ww-area-form-card, .ww-area-table-card {
+	background: #10251a;
+	border: 1px solid #244632;
+	border-radius: 14px;
+	padding: 23px;
+	margin-bottom: 24px;
+}
+
+.ww-area-form-heading, .ww-area-table-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	margin-bottom: 22px;
+}
+
+.ww-area-form-heading h2, .ww-area-table-heading h2 {
+	color: #eff8f1;
+	font-size: 19px;
+	font-weight: 700;
+	margin: 0 0 6px;
+}
+
+.ww-area-close-btn {
+	width: 35px;
+	height: 35px;
+	border: 1px solid #355943;
+	border-radius: 8px;
+	background: #193526;
+	color: #dceee1;
+	font-size: 24px;
+	cursor: pointer;
+}
+
+.ww-area-close-btn:hover {
+	background: #294b35;
+}
+
+.ww-area-form-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.ww-area-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ww-area-field label {
+	color: #c7ddcd;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.ww-area-field input, .ww-area-field select {
+	width: 100%;
+	background: #091a10;
+	border: 1px solid #355943;
+	border-radius: 8px;
+	padding: 11px 12px;
+	color: #eef8f0;
+	font-size: 14px;
+	outline: none;
+}
+
+.ww-area-field input::placeholder {
+	color: #718b79;
+}
+
+.ww-area-field input:focus, .ww-area-field select:focus {
+	border-color: #69c889;
+	box-shadow: 0 0 0 3px rgba(105, 200, 137, 0.12);
+}
+
+.ww-area-field select option {
+	background: #10251a;
+	color: #eef8f0;
+}
+
+.ww-area-form-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 24px;
+}
+
+.ww-area-cancel-btn {
+	background: #1b3526;
+	color: #d5e7d9;
+	border: 1px solid #3b6048;
+	border-radius: 8px;
+	padding: 10px 18px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.ww-area-cancel-btn:hover {
+	background: #294b35;
+}
+
+.ww-area-cancel-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.ww-area-count {
+	background: #1c3d2a;
+	color: #a9e9bc;
+	border-radius: 20px;
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.ww-area-table-wrapper {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.ww-area-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 720px;
+}
+
+.ww-area-table th {
+	color: #8fae99;
+	background: #0b1c12;
+	padding: 14px 13px;
+	text-align: left;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.ww-area-table td {
+	color: #c9dccf;
+	padding: 16px 13px;
+	border-bottom: 1px solid #244632;
+	font-size: 13px;
+}
+
+.ww-area-table tbody tr:hover {
+	background: #163122;
+}
+
+.ww-area-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.ww-area-name {
+	color: #f0fff4 !important;
+	font-weight: 600;
+}
+
+.ww-area-status {
+	display: inline-block;
+	padding: 5px 10px;
+	border-radius: 20px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.ww-area-status.active {
+	background: #17462a;
+	color: #8de4a9;
+}
+
+.ww-area-status.inactive {
+	background: #45282b;
+	color: #f3a9ae;
+}
+
+.ww-area-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ww-area-edit-btn, .ww-area-status-btn {
+	border-radius: 7px;
+	padding: 7px 10px;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.ww-area-edit-btn {
+	background: #193e2a;
+	color: #a9e9bc;
+	border: 1px solid #34794e;
+}
+
+.ww-area-edit-btn:hover {
+	background: #245536;
+}
+
+.ww-area-status-btn.deactivate {
+	background: #40272a;
+	color: #f2b1b5;
+	border: 1px solid #794247;
+}
+
+.ww-area-status-btn.deactivate:hover {
+	background: #583035;
+}
+
+.ww-area-status-btn.activate {
+	background: #17462a;
+	color: #a8efbd;
+	border: 1px solid #34794e;
+}
+
+.ww-area-status-btn.activate:hover {
+	background: #205b35;
+}
+
+.ww-area-loading, .ww-area-empty {
+	text-align: center;
+	padding: 45px 15px;
+	color: #9bb5a3;
+}
+
+.ww-area-loading p {
+	margin-top: 13px;
+}
+
+.ww-area-empty h3 {
+	color: #e5f3e9;
+	font-size: 18px;
+}
+
+.ww-area-empty p {
+	font-size: 13px;
+}
+
+@media ( max-width : 900px) {
+	.ww-area-form-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media ( max-width : 650px) {
+	.ww-area-heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+	.ww-area-heading h1 {
+		font-size: 25px;
+	}
+	.ww-area-stats {
+		grid-template-columns: 1fr;
+	}
+	.ww-area-form-grid {
+		grid-template-columns: 1fr;
+	}
+	.ww-area-form-card, .ww-area-table-card {
+		padding: 16px;
+	}
+	.ww-area-form-actions {
+		flex-direction: column-reverse;
+	}
+	.ww-area-form-actions button {
+		width: 100%;
+	}
+}

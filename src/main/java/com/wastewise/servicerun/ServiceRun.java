@@ -59,6 +59,9 @@ public class ServiceRun {
     @Column(name = "run_status", nullable = false)
     private String runStatus = "PLANNED";
 
+    @Column(name = "cancelled_by_override", nullable = false)
+    private boolean cancelledByOverride = false;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -145,6 +148,13 @@ public class ServiceRun {
 
     public void setRunStatus(String runStatus) {
         this.runStatus = runStatus;
+    }
+    public boolean isCancelledByOverride() {
+        return cancelledByOverride;
+    }
+
+    public void setCancelledByOverride(boolean cancelledByOverride) {
+        this.cancelledByOverride = cancelledByOverride;
     }
 
     public LocalDateTime getCreatedAt() {

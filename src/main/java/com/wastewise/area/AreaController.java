@@ -23,10 +23,15 @@ public class AreaController {
         return ResponseEntity.ok(areaService.getAllAreas());
     }
 
+    // Get only active areas for public citizen registration
+    @GetMapping("/active")
+    public ResponseEntity<List<Area>> getActiveAreas() {
+        return ResponseEntity.ok(areaService.getActiveAreas());
+    }
+
     // Get area by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Area> getAreaById(
-            @PathVariable Long id) {
+    public ResponseEntity<Area> getAreaById(@PathVariable Long id) {
 
         return areaService.getAreaById(id)
                 .map(ResponseEntity::ok)

@@ -1,0 +1,324 @@
+
+/* Main page */
+.ww-user-page {
+    color: #e8f2eb;
+    padding: 8px 4px 30px;
+}
+
+.ww-user-page h2 {
+    color: #f2faf4;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.ww-user-page p {
+    color: #91a99a;
+}
+
+/* Summary cards */
+.ww-user-page .ww-user-stat-card {
+    background: #10251a;
+    border: 1px solid #244632;
+    border-radius: 13px;
+    padding: 20px;
+    height: 100%;
+}
+
+.ww-user-page .ww-user-stat-card span {
+    display: block;
+    color: #9bb5a3;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.ww-user-page .ww-user-stat-card strong {
+    color: #f0fff4;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Alerts */
+.ww-user-page .alert {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.ww-user-page .alert-danger {
+    background: #3a1d20;
+    border: 1px solid #824148;
+    color: #ffc4c8;
+}
+
+.ww-user-page .alert-success {
+    background: #153d27;
+    border: 1px solid #34794e;
+    color: #a8efbd;
+}
+
+.ww-user-page .btn-close {
+    filter: invert(1);
+}
+
+/* Cards */
+.ww-user-page .card {
+    background: #10251a;
+    border: 1px solid #244632 !important;
+    border-radius: 14px;
+    color: #e8f2eb;
+}
+
+.ww-user-page .card-header {
+    background: #10251a !important;
+    border-bottom: 1px solid #244632;
+    color: #eff8f1;
+}
+
+.ww-user-page .card-header h5 {
+    color: #eff8f1;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.ww-user-page .card-body {
+    color: #c9dccf;
+}
+
+.ww-user-page .text-muted {
+    color: #91a99a !important;
+}
+
+/* Form labels and inputs */
+.ww-user-page .form-label {
+    color: #c7ddcd;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ww-user-page .form-control,
+.ww-user-page .form-select {
+    width: 100%;
+    background-color: #091a10;
+    border: 1px solid #355943;
+    border-radius: 8px;
+    padding: 11px 12px;
+    color: #eef8f0;
+    font-size: 14px;
+    outline: none;
+}
+
+.ww-user-page .form-control::placeholder {
+    color: #718b79;
+}
+
+.ww-user-page .form-control:focus,
+.ww-user-page .form-select:focus {
+    background-color: #091a10;
+    color: #eef8f0;
+    border-color: #69c889;
+    box-shadow: 0 0 0 3px rgba(105, 200, 137, 0.12);
+}
+
+.ww-user-page .form-select option {
+    background: #10251a;
+    color: #eef8f0;
+}
+
+.ww-user-page .form-control:disabled,
+.ww-user-page .form-select:disabled {
+    background: #193526;
+    color: #91a99a;
+}
+
+/* Table */
+.ww-user-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ww-user-page .table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    color: #c9dccf;
+    --bs-table-bg: transparent;
+    --bs-table-color: #c9dccf;
+    --bs-table-hover-bg: #163122;
+    --bs-table-hover-color: #f0fff4;
+}
+
+.ww-user-page .table thead th {
+    color: #8fae99;
+    background: #0b1c12;
+    padding: 14px 13px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #244632;
+}
+
+.ww-user-page .table tbody td {
+    color: #c9dccf;
+    padding: 16px 13px;
+    border-bottom: 1px solid #244632;
+    font-size: 13px;
+    background: transparent;
+}
+
+.ww-user-page .table tbody tr:hover td {
+    background: #163122;
+    color: #f0fff4;
+}
+
+.ww-user-page .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ww-user-page .table .fw-semibold {
+    color: #f0fff4;
+}
+
+/* Table status badges */
+.ww-user-page .badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ww-user-page .badge.bg-success {
+    background: #17462a !important;
+    color: #8de4a9;
+}
+
+.ww-user-page .badge.bg-danger {
+    background: #45282b !important;
+    color: #f3a9ae;
+}
+
+/* Action buttons */
+.ww-user-page .btn {
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 11px;
+    transition: background 0.2s ease;
+}
+
+.ww-user-page .btn-outline-primary {
+    background: #193e2a;
+    color: #a9e9bc;
+    border: 1px solid #34794e;
+}
+
+.ww-user-page .btn-outline-primary:hover {
+    background: #245536;
+    color: #ffffff;
+}
+
+.ww-user-page .btn-outline-dark {
+    background: #193e2a;
+    color: #a9e9bc;
+    border: 1px solid #34794e;
+}
+
+.ww-user-page .btn-outline-dark:hover {
+    background: #245536;
+    color: #ffffff;
+}
+
+.ww-user-page .btn-outline-danger {
+    background: #40272a;
+    color: #f2b1b5;
+    border: 1px solid #794247;
+}
+
+.ww-user-page .btn-outline-danger:hover {
+    background: #583035;
+    color: #ffffff;
+}
+
+.ww-user-page .btn-outline-success,
+.ww-user-page .btn-success {
+    background: #17462a;
+    color: #a8efbd;
+    border: 1px solid #34794e;
+}
+
+.ww-user-page .btn-outline-success:hover,
+.ww-user-page .btn-success:hover {
+    background: #205b35;
+    color: #ffffff;
+}
+
+.ww-user-page .btn-secondary {
+    background: #1b3526;
+    color: #d5e7d9;
+    border: 1px solid #3b6048;
+}
+
+.ww-user-page .btn-secondary:hover {
+    background: #294b35;
+    color: #ffffff;
+}
+
+/* Modal */
+.ww-user-page .modal-content {
+    background: #10251a;
+    border: 1px solid #355943;
+    border-radius: 14px;
+    color: #e8f2eb;
+}
+
+.ww-user-page .modal-header,
+.ww-user-page .modal-footer {
+    border-color: #244632;
+}
+
+.ww-user-page .modal-title {
+    color: #f0fff4;
+    font-weight: 700;
+}
+
+.ww-user-page .modal-body {
+    color: #c9dccf;
+}
+
+.ww-user-page .modal-body strong {
+    color: #a9e9bc;
+}
+
+.ww-user-page .modal-body p {
+    color: #c9dccf;
+    margin-bottom: 13px;
+}
+
+/* Loading */
+.ww-user-page .spinner-border {
+    color: #65c987 !important;
+}
+
+/* Responsive layout */
+@media (max-width: 650px) {
+    .ww-user-page {
+        padding: 8px 2px 25px;
+    }
+
+    .ww-user-page h2 {
+        font-size: 25px;
+    }
+
+    .ww-user-page .card-body {
+        padding: 16px;
+    }
+
+    .ww-user-page .table {
+        min-width: 850px;
+    }
+}

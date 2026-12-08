@@ -1,0 +1,253 @@
+
+/* =========================================
+   WASTEWISE - GLOBAL STYLES
+   Responsive dark theme
+========================================= */
+
+:root {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+
+  color: #f5f7f5;
+  background-color: #080d0a;
+
+  --bg: #080d0a;
+  --bg-secondary: #101813;
+  --card-bg: #141e18;
+
+  --text: #f5f7f5;
+  --text-muted: #a4b0a8;
+
+  --green: #72dc98;
+  --green-dark: #42b875;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: dark;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100%;
+
+  color: var(--text);
+  background: var(--bg);
+
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* React root */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  text-align: left;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 4.8rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+}
+
+p {
+  color: var(--text-muted);
+  margin-top: 0;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #a0f0b9;
+}
+
+/* Images and media */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Form controls */
+input,
+textarea,
+select {
+  max-width: 100%;
+  font-family: inherit;
+}
+
+/* Bootstrap dark-theme adjustments */
+.card {
+  color: var(--text);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.form-control,
+.form-select {
+  color: var(--text);
+  background-color: #101813;
+  border-color: var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  color: var(--text);
+  background-color: #101813;
+  border-color: var(--green);
+  box-shadow: 0 0 0 0.2rem rgba(114, 220, 152, 0.15);
+}
+
+/* Responsive Bootstrap containers */
+.container,
+.container-fluid {
+  width: 100%;
+}
+
+/* Prevent horizontal overflow */
+html,
+body,
+#root {
+  overflow-x: hidden;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 992px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .row {
+    margin-left: -8px;
+    margin-right: -8px;
+  }
+
+  .row > * {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  button,
+  .btn {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE PHONES
+========================================= */
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

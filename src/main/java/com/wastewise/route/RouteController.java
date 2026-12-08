@@ -1,8 +1,10 @@
+
 package com.wastewise.route;
 
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -63,5 +65,13 @@ public class RouteController {
             @RequestParam Boolean isActive) {
 
         return routeService.updateRouteStatus(id, isActive);
+    }
+
+    // PERMANENTLY DELETE ROUTE
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteRoute(@PathVariable Long id) {
+
+        routeService.deleteRoute(id);
     }
 }

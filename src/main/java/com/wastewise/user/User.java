@@ -1,4 +1,3 @@
-
 package com.wastewise.user;
 
 import java.time.LocalDateTime;
@@ -36,6 +35,10 @@ public class User {
 
     @Column(name = "is_active")
     private Boolean isActive = true;
+
+    // Number of successful automatic session restorations for Admin
+    @Column(name = "admin_restoration_count", nullable = false)
+    private Integer adminRestorationCount = 0;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -106,6 +109,14 @@ public class User {
 
     public void setIsActive(Boolean isActive) {
         this.isActive = isActive;
+    }
+
+    public Integer getAdminRestorationCount() {
+        return adminRestorationCount;
+    }
+
+    public void setAdminRestorationCount(Integer adminRestorationCount) {
+        this.adminRestorationCount = adminRestorationCount;
     }
 
     public LocalDateTime getCreatedAt() {

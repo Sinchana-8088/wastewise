@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,9 +21,7 @@ public class UserController {
     // Get all users
     @GetMapping
     public ResponseEntity<List<UserResponse>> getAllUsers() {
-
-        return ResponseEntity.ok(
-                userService.getAllUsers());
+        return ResponseEntity.ok(userService.getAllUsers());
     }
 
     // Get user by ID
@@ -40,8 +39,7 @@ public class UserController {
     public ResponseEntity<UserResponse> addUser(
             @RequestBody UserRequest request) {
 
-        UserResponse savedUser =
-                userService.saveUser(request);
+        UserResponse savedUser = userService.saveUser(request);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -68,5 +66,26 @@ public class UserController {
         return userService.updateUserStatus(id, isActive)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Get the currently authenticated user's profile
+    @GetMapping("/me")
+    public ResponseEntity<UserResponse> getCurrentUser(
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        return userService.getUserByEmail(email)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Permanently delete a citizen account
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(
+            @PathVariable Long id) {
+
+        userService.deleteCitizen(id);
+        return ResponseEntity.noContent().build();
     }
 }

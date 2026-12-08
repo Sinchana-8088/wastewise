@@ -1,0 +1,206 @@
+
+.citizen-registration-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 18px;
+    background: linear-gradient(135deg, #07110d, #10251a, #07110d);
+    color: #ffffff;
+}
+
+.citizen-registration-card {
+    width: 100%;
+    max-width: 540px;
+    padding: 38px;
+    background: #111c16;
+    border: 1px solid rgba(64, 190, 112, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.45);
+}
+
+.citizen-registration-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.citizen-registration-heading h1 {
+    color: #35c875;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.citizen-registration-heading p {
+    color: #a7b5aa;
+    font-size: 13px;
+    margin-bottom: 26px;
+}
+
+.citizen-registration-heading h2 {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.citizen-registration-heading span {
+    color: #a7b5aa;
+    font-size: 14px;
+}
+
+.citizen-registration-card .form-label {
+    display: block;
+    color: #e1eee5;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.citizen-registration-card .form-control,
+.citizen-registration-card .form-select {
+    min-height: 46px;
+    color: #ffffff;
+    background-color: #1b2a21;
+    border: 1px solid #35483b;
+    border-radius: 8px;
+    padding: 10px 13px;
+}
+
+.citizen-registration-card .form-control::placeholder {
+    color: #89988d;
+}
+
+.citizen-registration-card .form-control:focus,
+.citizen-registration-card .form-select:focus {
+    color: #ffffff;
+    background-color: #1b2a21;
+    border-color: #35c875;
+    box-shadow: 0 0 0 3px rgba(53, 200, 117, 0.15);
+}
+
+.citizen-registration-card .form-select option {
+    color: #ffffff;
+    background-color: #1b2a21;
+}
+
+.citizen-registration-card .form-control:disabled,
+.citizen-registration-card .form-select:disabled {
+    color: #a7b5aa;
+    background-color: #1b2a21;
+}
+
+.citizen-registration-card .form-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.citizen-registration-card .form-check-input {
+    background-color: #1b2a21;
+    border-color: #64776a;
+    cursor: pointer;
+}
+
+.citizen-registration-card .form-check-input:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.citizen-registration-card .form-check-input:focus {
+    border-color: #35c875;
+    box-shadow: 0 0 0 3px rgba(53, 200, 117, 0.15);
+}
+
+.citizen-registration-card .form-check-label {
+    color: #d1ded5;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.registration-password-hint {
+    color: #9eafa2;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.citizen-registration-card .btn-success {
+    min-height: 47px;
+    color: #ffffff;
+    background: #198754;
+    border: 1px solid #198754;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.citizen-registration-card .btn-success:hover {
+    background: #157347;
+    border-color: #157347;
+    transform: translateY(-1px);
+}
+
+.citizen-registration-card .btn-success:disabled {
+    background: #416b52;
+    border-color: #416b52;
+    transform: none;
+}
+
+.citizen-registration-card .alert-danger {
+    color: #ffb8b8;
+    background: #3a1d20;
+    border-color: #73363d;
+}
+
+.citizen-registration-card .alert-success {
+    color: #b7f5ce;
+    background: #173c28;
+    border-color: #286d45;
+}
+
+.registration-login-link {
+    text-align: center;
+    margin-top: 25px;
+    color: #a7b5aa;
+    font-size: 14px;
+}
+
+.registration-login-link a,
+.registration-home-link a {
+    color: #35c875;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.registration-login-link a:hover,
+.registration-home-link a:hover {
+    color: #65e69a;
+    text-decoration: underline;
+}
+
+.registration-home-link {
+    text-align: center;
+    margin-top: 17px;
+    font-size: 13px;
+}
+
+@media (max-width: 576px) {
+    .citizen-registration-page {
+        padding: 22px 12px;
+        align-items: flex-start;
+    }
+
+    .citizen-registration-card {
+        padding: 25px 19px;
+    }
+
+    .citizen-registration-heading h1 {
+        font-size: 29px;
+    }
+
+    .citizen-registration-heading h2 {
+        font-size: 22px;
+    }
+}

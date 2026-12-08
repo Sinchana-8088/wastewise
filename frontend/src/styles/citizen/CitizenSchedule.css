@@ -1,0 +1,165 @@
+
+.citizen-schedule-page {
+    color: #ffffff;
+}
+
+.citizen-schedule-card {
+    background: #101d16;
+    border: 1px solid #1d3325;
+    border-radius: 14px;
+}
+
+.citizen-schedule-refresh {
+    padding: 9px 16px;
+    border: 1px solid #326044;
+    border-radius: 8px;
+    background: #153321;
+    color: #75dc98;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.citizen-schedule-refresh:hover:not(:disabled) {
+    border-color: #65c987;
+    background: #1b472d;
+    color: #ffffff;
+}
+
+.citizen-schedule-refresh:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.citizen-schedule-info-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    border-radius: 10px;
+    background: #17472b;
+    color: #65df91;
+    font-size: 21px;
+}
+
+.citizen-schedule-label {
+    color: #8fa798;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.citizen-schedule-count {
+    padding: 7px 11px;
+    border: 1px solid #285b3b;
+    border-radius: 20px;
+    background: #153321;
+    color: #75dc98;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.citizen-schedule-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #d5e0d8;
+    --bs-table-hover-bg: #192b20;
+    --bs-table-hover-color: #ffffff;
+    border-color: #263b2d;
+}
+
+.citizen-schedule-table th {
+    padding: 14px 12px;
+    color: #8fa798;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.citizen-schedule-table td {
+    padding: 16px 12px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.citizen-schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.citizen-schedule-day {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.citizen-schedule-time {
+    color: #75dc98;
+    font-weight: 600;
+}
+
+.citizen-schedule-active {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #285b3b;
+    border-radius: 20px;
+    background: #153321;
+    color: #75dc98;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.citizen-schedule-empty-icon {
+    color: #65c987;
+    font-size: 38px;
+}
+
+.citizen-schedule-empty p {
+    max-width: 430px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.citizen-schedule-note {
+    padding: 13px 15px;
+    border-left: 3px solid #3a9b5d;
+    border-radius: 5px;
+    background: #14251a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.citizen-refresh-spin {
+    display: inline-block;
+    animation: citizen-refresh-rotate 0.8s linear infinite;
+}
+
+@keyframes citizen-refresh-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 576px) {
+    .citizen-schedule-card {
+        border-radius: 11px;
+    }
+
+    .citizen-schedule-card.p-4 {
+        padding: 18px !important;
+    }
+
+    .citizen-schedule-table th,
+    .citizen-schedule-table td {
+        padding: 12px 9px;
+        font-size: 11px;
+    }
+
+    .citizen-schedule-label {
+        font-size: 10px;
+    }
+}

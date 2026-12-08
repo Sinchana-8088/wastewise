@@ -3,33 +3,46 @@ package com.wastewise.user;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.wastewise.area.AreaRepository;
 import com.wastewise.auth.AuthService;
+import com.wastewise.auth.RefreshToken;
+import com.wastewise.auth.RefreshTokenRepository;
+import com.wastewise.complaint.ComplaintRepository;
+
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
     private final AreaRepository areaRepository;
-
     private final PasswordEncoder passwordEncoder;
     private final AuthService authService;
+    private final ComplaintRepository complaintRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
 
     public UserService(
             UserRepository userRepository,
             AreaRepository areaRepository,
             PasswordEncoder passwordEncoder,
-            AuthService authService) {
+            AuthService authService,
+            ComplaintRepository complaintRepository,
+            RefreshTokenRepository refreshTokenRepository) {
 
         this.userRepository = userRepository;
         this.areaRepository = areaRepository;
         this.passwordEncoder = passwordEncoder;
         this.authService = authService;
+        this.complaintRepository = complaintRepository;
+        this.refreshTokenRepository = refreshTokenRepository;
     }
 
- // Validate password strength
+    // Validate password strength
     private void validatePassword(String password) {
 
         if (password == null || password.length() < 8) {
@@ -74,11 +87,8 @@ public class UserService {
     // Check whether the area exists
     private void validateArea(Long areaId) {
 
-        if (areaId != null &&
-                !areaRepository.existsById(areaId)) {
-
-            throw new IllegalArgumentException(
-                    "Area not found");
+        if (areaId != null && !areaRepository.existsById(areaId)) {
+            throw new IllegalArgumentException("Area not found");
         }
     }
 
@@ -98,135 +108,180 @@ public class UserService {
                 .map(UserResponse::new);
     }
 
-    // Register a new user
+    // Disable user creation through User Management
     public UserResponse saveUser(UserRequest request) {
 
-        if (request.getFullName() == null ||
-                request.getFullName().isBlank() ||
-                request.getEmail() == null ||
-                request.getEmail().isBlank() ||
-                request.getPassword() == null ||
-                request.getPassword().isBlank()) {
-
-            throw new IllegalArgumentException(
-                    "Name, email and password are required");
-        }
-        validatePassword(request.getPassword());
-        validateRole(request.getRole());
-        validateArea(request.getAreaId());
-
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException(
-                    "Email already exists");
-        }
-
-        if (request.getPhone() != null &&
-                !request.getPhone().isBlank() &&
-                userRepository.existsByPhone(request.getPhone())) {
-
-            throw new IllegalArgumentException(
-                    "Phone number already exists");
-        }
-
-        User user = new User();
-
-        user.setFullName(request.getFullName());
-        user.setEmail(request.getEmail());
-        user.setPhone(request.getPhone());
-        user.setPasswordHash(
-                passwordEncoder.encode(request.getPassword()));
-        user.setRole(request.getRole());
-        user.setAreaId(request.getAreaId());
-        user.setIsActive(true);
-
-        return new UserResponse(userRepository.save(user));
+        throw new IllegalArgumentException(
+                "User creation is not allowed through User Management. " +
+                "Citizens must register through Citizen Registration. " +
+                "Drivers must be created through Driver Management. " +
+                "Only one Admin account is permitted.");
     }
 
     // Update user details
     public Optional<UserResponse> updateUser(
-            Long userId, UserRequest request) {
+            Long userId,
+            UserRequest request) {
 
-        return userRepository.findById(userId)
-                .map(existingUser -> {
+        return userRepository.findById(userId).map(existingUser -> {
 
-                    validateRole(request.getRole());
-                    validateArea(request.getAreaId());
+            validateRole(request.getRole());
+            validateArea(request.getAreaId());
 
-                    if (request.getEmail() == null ||
-                            request.getEmail().isBlank()) {
+            String oldRole = existingUser.getRole();
+            String newRole = request.getRole();
 
-                        throw new IllegalArgumentException(
-                                "Email is required");
-                    }
+            boolean roleChanged = !oldRole.equals(newRole);
 
-                    if (userRepository.existsByEmailAndUserIdNot(
-                            request.getEmail(), userId)) {
+            // Prevent creating or removing Admin roles
+            if (roleChanged &&
+                    ("ADMIN".equals(oldRole) ||
+                     "ADMIN".equals(newRole))) {
 
-                        throw new IllegalArgumentException(
-                                "Email already exists");
-                    }
+                throw new IllegalArgumentException(
+                        "Admin roles cannot be changed through User Management.");
+            }
 
-                    if (request.getPhone() != null &&
-                            !request.getPhone().isBlank() &&
-                            userRepository.existsByPhoneAndUserIdNot(
-                                    request.getPhone(), userId)) {
+            // Prevent Driver role changes through User Management
+            if (roleChanged &&
+                    ("DRIVER".equals(oldRole) ||
+                     "DRIVER".equals(newRole))) {
 
-                        throw new IllegalArgumentException(
-                                "Phone number already exists");
-                    }
+                throw new IllegalArgumentException(
+                        "Driver roles can only be managed through Driver Management.");
+            }
 
-                    existingUser.setFullName(request.getFullName());
-                    existingUser.setEmail(request.getEmail());
-                    existingUser.setPhone(request.getPhone());
-                    existingUser.setRole(request.getRole());
-                    boolean passwordChanged =
-                            request.getPassword() != null &&
-                            !request.getPassword().isBlank();
+            if (request.getFullName() == null ||
+                    request.getFullName().isBlank()) {
 
-                    boolean roleChanged =
-                            !existingUser.getRole().equals(request.getRole());
+                throw new IllegalArgumentException("Full name is required");
+            }
 
-                    existingUser.setAreaId(request.getAreaId());
+            if (request.getEmail() == null ||
+                    request.getEmail().isBlank()) {
 
-                    // Change password only when a new one is supplied
-                    if (request.getPassword() != null &&
-                            !request.getPassword().isBlank()) {
+                throw new IllegalArgumentException("Email is required");
+            }
 
-                        validatePassword(request.getPassword());
+            if (userRepository.existsByEmailAndUserIdNot(
+                    request.getEmail(), userId)) {
 
-                        existingUser.setPasswordHash(
-                                passwordEncoder.encode(
-                                        request.getPassword()));
-                    }
+                throw new IllegalArgumentException("Email already exists");
+            }
 
-                    User savedUser =
-                            userRepository.save(existingUser);
+            if (request.getPhone() != null &&
+                    !request.getPhone().isBlank() &&
+                    userRepository.existsByPhoneAndUserIdNot(
+                            request.getPhone(), userId)) {
 
-                    if (passwordChanged || roleChanged) {
-                        authService.revokeAllUserSessions(userId);
-                    }
+                throw new IllegalArgumentException(
+                        "Phone number already exists");
+            }
 
-                    return new UserResponse(savedUser);
-                });
+            boolean passwordChanged =
+                    request.getPassword() != null &&
+                    !request.getPassword().isBlank();
+
+            existingUser.setFullName(request.getFullName());
+            existingUser.setEmail(request.getEmail());
+            existingUser.setPhone(request.getPhone());
+            existingUser.setAreaId(request.getAreaId());
+
+            if (passwordChanged) {
+
+                validatePassword(request.getPassword());
+
+                existingUser.setPasswordHash(
+                        passwordEncoder.encode(request.getPassword()));
+            }
+
+            User savedUser = userRepository.save(existingUser);
+
+            if (passwordChanged || roleChanged) {
+                authService.revokeAllUserSessions(userId);
+            }
+
+            return new UserResponse(savedUser);
+        });
     }
-
 
     // Activate or deactivate a user
     public Optional<UserResponse> updateUserStatus(
-            Long userId, Boolean isActive) {
+            Long userId,
+            Boolean isActive) {
 
-        return userRepository.findById(userId)
-                .map(existingUser -> {
-                    existingUser.setIsActive(isActive);
+        if (isActive == null) {
+            throw new IllegalArgumentException(
+                    "Account status is required");
+        }
 
-                    User savedUser =
-                            userRepository.save(existingUser);
+        return userRepository.findById(userId).map(existingUser -> {
 
-                    if (Boolean.FALSE.equals(isActive)) {
-                        authService.revokeAllUserSessions(userId);
-                    }
+            // Do not deactivate the only Admin account
+            if (Boolean.FALSE.equals(isActive) &&
+                    "ADMIN".equals(existingUser.getRole())) {
 
-                    return new UserResponse(savedUser);
-                });
+                long activeAdminCount = userRepository.findAll()
+                        .stream()
+                        .filter(user ->
+                                "ADMIN".equals(user.getRole()) &&
+                                Boolean.TRUE.equals(user.getIsActive()))
+                        .count();
+
+                if (activeAdminCount <= 1) {
+                    throw new IllegalArgumentException(
+                            "The only Admin account cannot be deactivated.");
+                }
+            }
+
+            existingUser.setIsActive(isActive);
+
+            User savedUser = userRepository.save(existingUser);
+
+            if (Boolean.FALSE.equals(isActive)) {
+                authService.revokeAllUserSessions(userId);
+            }
+
+            return new UserResponse(savedUser);
+        });
+    }
+
+    // Permanently delete a citizen account
+    @Transactional
+    public void deleteCitizen(Long userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"));
+
+        // Only citizen accounts can be deleted here
+        if (!"CITIZEN".equals(user.getRole())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only citizen accounts can be deleted through User Management.");
+        }
+
+        // Preserve citizens who have complaint history
+        if (complaintRepository.countByUserId(userId) > 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "This citizen has complaint history. Deactivate the account instead to preserve complaint records.");
+        }
+
+        // Remove refresh tokens before deleting the account
+        List<RefreshToken> tokens =
+                refreshTokenRepository.findByUserId(userId);
+
+        refreshTokenRepository.deleteAll(tokens);
+
+        userRepository.delete(user);
+    }
+
+    // Get user by email
+    public Optional<UserResponse> getUserByEmail(String email) {
+
+        return userRepository.findByEmail(email)
+                .map(UserResponse::new);
     }
 }

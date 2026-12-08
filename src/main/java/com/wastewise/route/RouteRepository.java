@@ -1,3 +1,4 @@
+
 package com.wastewise.route;
 
 import java.util.Optional;
@@ -12,7 +13,13 @@ public interface RouteRepository extends JpaRepository<Route, Long> {
 
 	boolean existsByVehicleIdAndIsActiveTrueAndRouteIdNot(Long vehicleId, Long routeId);
 
-	Optional<Route> findByRouteIdAndIsActiveTrue(Long routeId);
+	boolean existsByDriverIdAndIsActiveTrue(Long driverId);
 	
+	boolean existsByDriverId(Long driverId);
+
+	boolean existsByDriverIdAndIsActiveTrueAndRouteIdNot(Long driverId, Long routeId);
+
+	Optional<Route> findByRouteIdAndIsActiveTrue(Long routeId);
+
 	long countByIsActiveTrue();
 }

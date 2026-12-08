@@ -1,0 +1,247 @@
+
+.ww-admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #07130d;
+  color: #ecf8f0;
+}
+
+/* Sidebar */
+
+.ww-admin-sidebar {
+  width: 270px;
+  min-width: 270px;
+  min-height: 100vh;
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  background: #101d16;
+  border-right: 1px solid rgba(125, 190, 145, 0.13);
+}
+
+.ww-admin-brand {
+  text-align: center;
+  padding: 4px 0 24px;
+}
+
+.ww-admin-brand h2 {
+  color: #39bd78;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.ww-admin-brand p {
+  color: #91a99a;
+  font-size: 14px;
+  margin: 0;
+}
+
+.ww-sidebar-divider {
+  height: 1px;
+  background: rgba(160, 190, 170, 0.16);
+  margin: 18px 0 25px;
+}
+
+.ww-sidebar-heading {
+  color: #789486;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+.ww-admin-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ww-admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 17px;
+  color: #b4c8bb;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.ww-admin-nav-link:hover {
+  background: rgba(43, 165, 103, 0.12);
+  color: #70dda1;
+}
+
+.ww-admin-nav-link.active {
+  color: #ffffff;
+  background: #168b55;
+  box-shadow: 0 5px 18px rgba(13, 130, 75, 0.2);
+}
+
+.ww-nav-icon {
+  font-size: 19px;
+}
+
+/* Sidebar footer */
+
+.ww-admin-sidebar-footer {
+  margin-top: auto;
+}
+
+.ww-admin-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.ww-admin-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #1b7048;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ww-admin-user-info {
+  min-width: 0;
+}
+
+.ww-admin-user-info p {
+  color: #eaf5ed;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.ww-admin-user-info span {
+  color: #8ca597;
+  font-size: 12px;
+}
+
+.ww-admin-logout {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 105, 105, 0.35);
+  border-radius: 9px;
+  background: rgba(190, 55, 55, 0.08);
+  color: #ff9999;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.ww-admin-logout:hover {
+  background: #a93232;
+  color: #ffffff;
+}
+
+.ww-admin-logout span {
+  margin-right: 9px;
+}
+
+/* Main area */
+
+.ww-admin-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  background: #07130d;
+}
+
+.ww-admin-header {
+  min-height: 82px;
+  padding: 16px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101d16;
+  border-bottom: 1px solid rgba(125, 190, 145, 0.13);
+}
+
+.ww-header-eyebrow {
+  color: #54c98b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ww-admin-header h3 {
+  color: #edf8f0;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 3px 0 0;
+}
+
+.ww-admin-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid rgba(64, 190, 119, 0.3);
+  border-radius: 30px;
+  background: rgba(35, 143, 83, 0.13);
+  color: #80dfa5;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ww-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #48d88b;
+  box-shadow: 0 0 8px rgba(72, 216, 139, 0.6);
+}
+
+.ww-admin-content {
+  min-height: calc(100vh - 82px);
+  padding: 32px;
+  background: #07130d;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .ww-admin-layout {
+    flex-direction: column;
+  }
+
+  .ww-admin-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .ww-admin-brand {
+    padding-bottom: 10px;
+  }
+
+  .ww-sidebar-divider {
+    margin: 12px 0;
+  }
+
+  .ww-admin-sidebar-footer {
+    margin-top: 20px;
+  }
+
+  .ww-admin-content {
+    padding: 18px;
+  }
+
+  .ww-admin-header {
+    padding: 15px 20px;
+  }
+}

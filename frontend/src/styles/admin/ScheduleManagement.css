@@ -1,0 +1,651 @@
+
+.schedule-page {
+    width: 100%;
+    padding: 28px;
+    color: #e8f0eb;
+}
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.schedule-eyebrow {
+    color: #83bd9b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.schedule-header h2 {
+    color: #f2f7f3;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.schedule-header p,
+.schedule-table-card p {
+    color: #a9bdb0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.schedule-alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.schedule-alert-error {
+    background: #482c2c;
+    color: #ffbaba;
+    border: 1px solid #804747;
+}
+
+.schedule-alert-success {
+    background: #1e4431;
+    color: #b5edc8;
+    border: 1px solid #39734f;
+}
+
+.schedule-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.schedule-stat-card {
+    background: #183b2b;
+    border: 1px solid #315844;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.schedule-stat-card span {
+    color: #b5cabc;
+    font-size: 14px;
+}
+
+.schedule-stat-card strong {
+    color: #ffffff;
+    font-size: 29px;
+}
+
+.schedule-form-card,
+.schedule-table-card {
+    background: #173529;
+    border: 1px solid #315844;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.schedule-form-card h4,
+.schedule-table-card h4 {
+    color: #f2f7f3;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 22px;
+}
+
+.schedule-form-card label {
+    color: #d8e6dc;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.schedule-form-card .form-control,
+.schedule-form-card .form-select,
+.schedule-filter-group input,
+.schedule-filter-group select {
+    width: 100%;
+    background: #10291e;
+    border: 1px solid #456c54;
+    border-radius: 7px;
+    padding: 11px 12px;
+    color: #f2f7f3;
+    outline: none;
+    font-size: 14px;
+}
+
+.schedule-form-card .form-control:focus,
+.schedule-form-card .form-select:focus,
+.schedule-filter-group input:focus,
+.schedule-filter-group select:focus {
+    background: #10291e;
+    color: #f2f7f3;
+    border-color: #83bd9b;
+    box-shadow: 0 0 0 2px rgba(131, 189, 155, 0.15);
+}
+
+.schedule-form-card select option,
+.schedule-filter-group select option {
+    background: #173529;
+    color: #ffffff;
+}
+
+.schedule-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.schedule-actions .btn {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.schedule-actions .btn-success {
+    background: #78b88c;
+    color: #10291e;
+}
+
+.schedule-actions .btn-success:hover {
+    background: #91cda3;
+    color: #10291e;
+}
+
+.schedule-actions .btn-secondary {
+    background: #43584a;
+    color: #ffffff;
+}
+
+.schedule-table-card > div:first-child {
+    margin-bottom: 22px;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+    margin-bottom: 0;
+}
+
+.schedule-table th {
+    background: #214634;
+    color: #c8ddce;
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    border: none;
+}
+
+.schedule-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #315844;
+    color: #dce9e0;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.schedule-table td strong {
+    color: #ffffff;
+}
+
+.schedule-table tbody tr:hover {
+    background: rgba(120, 184, 140, 0.06);
+}
+
+.schedule-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.schedule-status.active {
+    background: #24563a;
+    color: #a9edbd;
+}
+
+.schedule-status.inactive {
+    background: #593535;
+    color: #ffb3b3;
+}
+
+.schedule-table .btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.schedule-table .btn-primary {
+    background: #315d78;
+    color: #d4edff;
+}
+
+.schedule-table .btn-warning {
+    background: #68532a;
+    color: #ffedbb;
+}
+
+.schedule-table .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.schedule-empty {
+    color: #a9bdb0;
+    padding: 25px;
+    text-align: center;
+    margin: 0;
+}
+
+.schedule-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+    .schedule-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .schedule-page {
+        padding: 16px;
+    }
+
+    .schedule-stat-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .schedule-stat-card {
+        padding: 15px;
+    }
+
+    .schedule-form-card,
+    .schedule-table-card {
+        padding: 17px;
+    }
+
+    .schedule-actions {
+        flex-direction: column;
+    }
+
+    .schedule-actions .btn {
+        width: 100%;
+    }
+}
+
+
+/* Fix Bootstrap's white table background */
+.schedule-table.table {
+    --bs-table-bg: #173529;
+    --bs-table-color: #dce9e0;
+    --bs-table-border-color: #315844;
+    --bs-table-hover-bg: #214634;
+    --bs-table-hover-color: #ffffff;
+
+    background-color: #173529;
+    color: #dce9e0;
+    border-color: #315844;
+}
+
+/* Schedule table header */
+.schedule-table.table thead th {
+    background-color: #214634 !important;
+    color: #c8ddce !important;
+    border-color: #315844 !important;
+}
+
+/* Schedule table body cells */
+.schedule-table.table tbody td {
+    background-color: #173529 !important;
+    color: #dce9e0 !important;
+    border-color: #315844 !important;
+    box-shadow: none !important;
+}
+
+/* Highlight rows on hover */
+.schedule-table.table tbody tr:hover td {
+    background-color: #214634 !important;
+    color: #ffffff !important;
+}
+
+/* Make schedule IDs and other bold text readable */
+.schedule-table.table tbody td strong {
+    color: #ffffff !important;
+}
+
+/* Schedule action buttons */
+.schedule-table .btn {
+    padding: 7px 12px !important;
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    white-space: nowrap;
+}
+
+/* Edit button */
+.schedule-table .btn-primary,
+.schedule-table .btn-outline-primary {
+    background: #315d78 !important;
+    border-color: #315d78 !important;
+    color: #d4edff !important;
+}
+
+.schedule-table .btn-primary:hover,
+.schedule-table .btn-outline-primary:hover {
+    background: #3d7596 !important;
+    border-color: #3d7596 !important;
+    color: #ffffff !important;
+}
+
+/* Deactivate button */
+.schedule-table .btn-warning,
+.schedule-table .btn-outline-danger,
+.schedule-table .btn-danger {
+    background: #68532a !important;
+    border-color: #68532a !important;
+    color: #ffedbb !important;
+}
+
+.schedule-table .btn-warning:hover,
+.schedule-table .btn-outline-danger:hover,
+.schedule-table .btn-danger:hover {
+    background: #806633 !important;
+    border-color: #806633 !important;
+    color: #ffffff !important;
+}
+
+/* Disabled buttons */
+.schedule-table .btn:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+}
+
+/* Schedule page tabs */
+
+.schedule-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #315844;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.schedule-tabs button {
+    background: #10291e;
+    color: #b5cabc;
+    border: 1px solid #456c54;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.schedule-tabs button.active {
+    background: #78b88c;
+    color: #10291e;
+    border-color: #78b88c;
+}
+
+.schedule-tabs button:hover {
+    border-color: #83bd9b;
+}
+
+/* Daily route section */
+
+.daily-route-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.daily-route-heading h4 {
+    margin-bottom: 8px;
+}
+
+.daily-route-heading p,
+.daily-route-note {
+    color: #a9bdb0;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.daily-route-note {
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.daily-generate-button,
+.daily-refresh-button {
+    width: 100%;
+    min-height: 43px;
+    font-weight: 600;
+}
+
+.daily-refresh-button {
+    border-color: #83bd9b;
+    color: #c8ddce;
+}
+
+.daily-refresh-button:hover {
+    background: #214634;
+    color: #ffffff;
+}
+
+.daily-runs-table {
+    min-width: 950px;
+}
+
+.run-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #344b3d;
+    color: #e0eee4;
+}
+
+.run-status-planned {
+    background: #344b3d;
+    color: #d5e8db;
+}
+
+.run-status-ready {
+    background: #24563a;
+    color: #a9edbd;
+}
+
+.run-status-delayed {
+    background: #68532a;
+    color: #ffedbb;
+}
+
+.run-status-in_progress {
+    background: #315d78;
+    color: #d4edff;
+}
+
+.run-status-completed {
+    background: #24563a;
+    color: #a9edbd;
+}
+
+.run-status-disrupted,
+.run-status-cancelled {
+    background: #593535;
+    color: #ffb3b3;
+}
+
+/* Selected daily run details */
+
+.daily-run-details {
+    margin-top: 25px;
+}
+
+.daily-run-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.daily-run-details-header h4 {
+    margin: 8px 0;
+}
+
+.daily-run-details-header p {
+    color: #a9bdb0;
+    font-size: 13px;
+    margin: 0;
+}
+
+.daily-detail-section {
+    border-top: 1px solid #315844;
+    padding-top: 22px;
+    margin-top: 22px;
+}
+
+.daily-detail-section h5 {
+    color: #e8f0eb;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.daily-detail-section label {
+    display: block;
+    color: #d8e6dc;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.daily-detail-section .form-control,
+.daily-detail-section .form-select {
+    width: 100%;
+    background: #10291e;
+    border: 1px solid #456c54;
+    border-radius: 7px;
+    padding: 11px 12px;
+    color: #f2f7f3;
+    font-size: 14px;
+}
+
+.daily-detail-section .form-control:focus,
+.daily-detail-section .form-select:focus {
+    background: #10291e;
+    color: #f2f7f3;
+    border-color: #83bd9b;
+    box-shadow: 0 0 0 2px rgba(131, 189, 155, 0.15);
+}
+
+.daily-detail-section .form-select option {
+    background: #173529;
+    color: #ffffff;
+}
+
+.daily-detail-section .btn-success {
+    background: #78b88c;
+    border: none;
+    color: #10291e;
+    font-weight: 600;
+}
+
+.daily-detail-section .btn-success:hover {
+    background: #91cda3;
+    color: #10291e;
+}
+
+/* Operational event list */
+
+.daily-events-list {
+    margin-top: 22px;
+}
+
+.daily-event-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #10291e;
+    border: 1px solid #315844;
+    border-radius: 8px;
+}
+
+.daily-event-item strong {
+    color: #dce9e0;
+    font-size: 13px;
+}
+
+.daily-event-item p {
+    color: #a9bdb0;
+    font-size: 13px;
+    margin: 7px 0 0;
+}
+
+.daily-event-item span {
+    color: #83bd9b;
+    font-size: 11px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.schedule-search {
+    max-width: 280px;
+}
+
+@media (max-width: 600px) {
+    .schedule-tabs {
+        flex-direction: column;
+    }
+
+    .schedule-tabs button {
+        width: 100%;
+    }
+
+    .daily-run-details-header {
+        flex-direction: column;
+    }
+
+    .daily-event-item {
+        flex-direction: column;
+    }
+
+    .daily-event-item span {
+        text-align: left;
+        white-space: normal;
+    }
+
+    .schedule-search {
+        max-width: 100%;
+    }
+}

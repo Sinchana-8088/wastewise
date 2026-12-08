@@ -1,6 +1,7 @@
 
 package com.wastewise.schedule;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -12,18 +13,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(
-    name = "weekly_schedules",
-    uniqueConstraints = {
-        @UniqueConstraint(
-            name = "uq_route_weekday",
-            columnNames = {"route_id", "weekday"}
-        )
-    }
-)
+@Table(name = "weekly_schedules")
 public class Schedule {
 
     @Id
@@ -42,6 +34,12 @@ public class Schedule {
 
     @Column(name = "is_active")
     private boolean isActive = true;
+
+    @Column(name = "effective_from", nullable = false)
+    private LocalDate effectiveFrom;
+
+    @Column(name = "effective_to")
+    private LocalDate effectiveTo;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -90,7 +88,27 @@ public class Schedule {
         isActive = active;
     }
 
+    public LocalDate getEffectiveFrom() {
+        return effectiveFrom;
+    }
+
+    public void setEffectiveFrom(LocalDate effectiveFrom) {
+        this.effectiveFrom = effectiveFrom;
+    }
+
+    public LocalDate getEffectiveTo() {
+        return effectiveTo;
+    }
+
+    public void setEffectiveTo(LocalDate effectiveTo) {
+        this.effectiveTo = effectiveTo;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }

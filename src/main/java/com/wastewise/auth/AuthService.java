@@ -1,8 +1,11 @@
 package com.wastewise.auth;
 
+import java.time.LocalDateTime;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.wastewise.user.User;
@@ -11,88 +14,125 @@ import com.wastewise.user.UserRepository;
 @Service
 public class AuthService {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final JwtService jwtService;
-    private final RefreshTokenService refreshTokenService;
+	private final UserRepository userRepository;
+	private final PasswordEncoder passwordEncoder;
+	private final JwtService jwtService;
+	private final RefreshTokenService refreshTokenService;
 
-    public AuthService(
-            UserRepository userRepository,
-            PasswordEncoder passwordEncoder,
-            JwtService jwtService,
-            RefreshTokenService refreshTokenService) {
+	public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService,
+			RefreshTokenService refreshTokenService) {
 
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-        this.refreshTokenService = refreshTokenService;
-    }
+		this.userRepository = userRepository;
+		this.passwordEncoder = passwordEncoder;
+		this.jwtService = jwtService;
+		this.refreshTokenService = refreshTokenService;
+	}
 
-    public AuthResult login(LoginRequest request) {
+	@Transactional
+	public AuthResult login(LoginRequest request) {
 
-        User user = userRepository.findByEmail(
-                request.getEmail().trim().toLowerCase())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "Invalid email or password"));
+		boolean hasEmail = request.getEmail() != null && !request.getEmail().isBlank();
 
-        if (!Boolean.TRUE.equals(user.getIsActive())) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "Your account is inactive");
-        }
+		boolean hasPhone = request.getPhone() != null && !request.getPhone().isBlank();
 
-        if (!passwordEncoder.matches(
-                request.getPassword(),
-                user.getPasswordHash())) {
+		// Exactly one login identifier must be supplied.
+		if (hasEmail == hasPhone) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Provide either email or phone number");
+		}
 
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Invalid email or password");
-        }
+		User user;
 
-        String accessToken = jwtService.generateAccessToken(
-                user.getEmail(),
-                user.getRole());
+		if (hasEmail) {
 
-        String refreshToken =
-                refreshTokenService.createRefreshToken(user);
+			// Email login is exclusively for Admin.
+			String email = request.getEmail().trim().toLowerCase(java.util.Locale.ROOT);
 
-        LoginResponse loginResponse = new LoginResponse(
-                user.getUserId(),
-                user.getFullName(),
-                user.getEmail(),
-                user.getRole(),
-                accessToken,
-                "Login successful");
+			user = userRepository.findByEmail(email).filter(account -> "ADMIN".equals(account.getRole())).orElseThrow(
+					() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
 
-        return new AuthResult(loginResponse, refreshToken);
-    }
+		} else {
 
-    public RefreshResult refresh(String oldRefreshToken) {
+			// Phone login is exclusively for Driver and Citizen.
+			String phone = request.getPhone().trim();
 
-        String newRefreshToken =
-                refreshTokenService.rotateRefreshToken(oldRefreshToken);
+			user = userRepository.findByPhone(phone)
+					.filter(account -> "DRIVER".equals(account.getRole()) || "CITIZEN".equals(account.getRole()))
+					.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+							"Invalid phone number or password"));
+		}
 
-        User user = refreshTokenService.validateRefreshToken(
-                newRefreshToken);
+		if (!Boolean.TRUE.equals(user.getIsActive())) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Your account is inactive");
+		}
 
-        String newAccessToken = jwtService.generateAccessToken(
-                user.getEmail(),
-                user.getRole());
+		if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
 
-        RefreshTokenResponse response = new RefreshTokenResponse(
-                newAccessToken,
-                "Session refreshed successfully");
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid login credentials");
+		}
 
-        return new RefreshResult(response, newRefreshToken);
-    }
+		// Preserve existing Admin session restoration behaviour.
+		if ("ADMIN".equals(user.getRole())) {
 
-    public void logout(String refreshToken) {
-        refreshTokenService.revokeRefreshToken(refreshToken);
-    }
-    public void revokeAllUserSessions(Long userId) {
+			User lockedUser = userRepository.findByUserIdForUpdate(user.getUserId())
+					.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User account not found"));
 
-        refreshTokenService.revokeAllUserTokens(userId);
-    }
+			lockedUser.setAdminRestorationCount(0);
+			userRepository.save(lockedUser);
+
+			refreshTokenService.revokeAllUserTokens(lockedUser.getUserId());
+
+			user = lockedUser;
+		}
+
+		// Keep email as JWT subject for compatibility with
+		// CustomUserDetailsService and existing authenticated APIs.
+		String accessToken = jwtService.generateAccessToken(user.getEmail(), user.getRole());
+
+		String refreshToken = refreshTokenService.createRefreshToken(user, request.isRememberMe());
+
+		LocalDateTime expiresAt = refreshTokenService.getRefreshTokenExpiry(refreshToken);
+
+		LoginResponse loginResponse = new LoginResponse(user.getUserId(), user.getFullName(), user.getEmail(),
+				user.getRole(), accessToken, "Login successful");
+
+		return new AuthResult(loginResponse, refreshToken, expiresAt);
+	}
+
+	public RefreshResult refresh(String oldRefreshToken) {
+
+		String newRefreshToken = refreshTokenService.rotateRefreshToken(oldRefreshToken);
+
+		User user = refreshTokenService.validateRefreshToken(newRefreshToken);
+
+		String newAccessToken = jwtService.generateAccessToken(user.getEmail(), user.getRole());
+
+		RefreshTokenResponse response = new RefreshTokenResponse(newAccessToken, "Session refreshed successfully");
+
+		LocalDateTime expiresAt = refreshTokenService.getRefreshTokenExpiry(newRefreshToken);
+
+		return new RefreshResult(response, newRefreshToken, expiresAt);
+	}
+
+	public RefreshResult renew(String oldRefreshToken) {
+
+		String newRefreshToken = refreshTokenService.renewRefreshToken(oldRefreshToken);
+
+		User user = refreshTokenService.validateRefreshToken(newRefreshToken);
+
+		String newAccessToken = jwtService.generateAccessToken(user.getEmail(), user.getRole());
+
+		RefreshTokenResponse response = new RefreshTokenResponse(newAccessToken, "Access token renewed successfully");
+
+		LocalDateTime expiresAt = refreshTokenService.getRefreshTokenExpiry(newRefreshToken);
+
+		return new RefreshResult(response, newRefreshToken, expiresAt);
+	}
+
+	public void logout(String refreshToken) {
+		refreshTokenService.revokeRefreshToken(refreshToken);
+	}
+
+	public void revokeAllUserSessions(Long userId) {
+		refreshTokenService.revokeAllUserTokens(userId);
+	}
 }

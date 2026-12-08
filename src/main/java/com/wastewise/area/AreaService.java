@@ -28,6 +28,11 @@ public class AreaService {
         return areaRepository.findAll();
     }
 
+    // Get only active areas for citizen registration
+    public List<Area> getActiveAreas() {
+        return areaRepository.findByIsActiveTrue();
+    }
+
     // Get area by ID
     public Optional<Area> getAreaById(Long areaId) {
         return areaRepository.findById(areaId);
@@ -56,15 +61,9 @@ public class AreaService {
                             .orElseThrow(() ->
                                 new RuntimeException("Ward not found"));
 
-                    existingArea.setAreaName(
-                            updatedArea.getAreaName());
-
-                    existingArea.setPincode(
-                            updatedArea.getPincode());
-
-                    existingArea.setIsActive(
-                            updatedArea.getIsActive());
-
+                    existingArea.setAreaName(updatedArea.getAreaName());
+                    existingArea.setPincode(updatedArea.getPincode());
+                    existingArea.setIsActive(updatedArea.getIsActive());
                     existingArea.setWard(ward);
 
                     return areaRepository.save(existingArea);

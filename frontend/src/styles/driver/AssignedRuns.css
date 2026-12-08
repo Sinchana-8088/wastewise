@@ -1,0 +1,374 @@
+
+.assigned-runs-page {
+    width: 100%;
+    padding: 4px 0;
+    color: #ffffff;
+}
+
+/* Page heading */
+
+.assigned-runs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.assigned-runs-header h2 {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.assigned-runs-header p {
+    color: #9baaa0;
+    margin-bottom: 8px;
+}
+
+.assigned-runs-header small {
+    color: #82968a;
+}
+
+/* Refresh button */
+
+.assigned-runs-header .btn {
+    border-radius: 9px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+/* Summary cards */
+
+.assigned-runs-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.assigned-summary-card {
+    background: #101d16;
+    border: 1px solid #20382a;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 125px;
+}
+
+.summary-label {
+    display: block;
+    color: #9baaa0;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.assigned-summary-card strong {
+    display: block;
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+/* Filters */
+
+.assigned-runs-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.assigned-filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #101d16;
+    border: 1px solid #294332;
+    color: #d0dcd3;
+    border-radius: 25px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.assigned-filter-button:hover {
+    background: #193b29;
+    border-color: #26965d;
+}
+
+.assigned-filter-button.active {
+    background: #198754;
+    border-color: #198754;
+    color: #ffffff;
+}
+
+.assigned-filter-button span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: inherit;
+    font-size: 12px;
+}
+
+/* Runs list */
+
+.assigned-runs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.assigned-run-card {
+    background: #101d16;
+    border: 1px solid #20382a;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.assigned-run-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #263b2e;
+}
+
+.assigned-run-card-header h5 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.assigned-run-date {
+    color: #9baaa0;
+    font-size: 13px;
+}
+
+.assigned-run-date i {
+    margin-right: 5px;
+}
+
+/* Status badges */
+
+.assigned-run-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-planned {
+    background: #34413a;
+    color: #d2ddd5;
+}
+
+.status-ready {
+    background: #164b68;
+    color: #b9e5ff;
+}
+
+.status-in-progress {
+    background: #59451c;
+    color: #ffe2a1;
+}
+
+.status-completed {
+    background: #155c37;
+    color: #b7f2ca;
+}
+
+.status-delayed {
+    background: #66451a;
+    color: #ffe0a3;
+}
+
+.status-disrupted {
+    background: #652b2b;
+    color: #ffc0c0;
+}
+
+.status-cancelled {
+    background: #424242;
+    color: #dddddd;
+}
+
+.status-default {
+    background: #34413a;
+    color: #ffffff;
+}
+
+/* Run details */
+
+.assigned-run-details {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 22px;
+}
+
+.assigned-run-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.assigned-run-detail span {
+    color: #91a197;
+    font-size: 13px;
+}
+
+.assigned-run-detail strong {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Status messages */
+
+.assigned-run-message {
+    margin-top: 20px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.cancelled-message {
+    background: #303936;
+    color: #d0d8d3;
+}
+
+.disrupted-message {
+    background: #492626;
+    color: #ffc1c1;
+}
+
+.delayed-message {
+    background: #493819;
+    color: #ffdfa0;
+}
+
+.planned-message {
+    background: #1b3024;
+    color: #b9d7c2;
+}
+
+/* Empty state */
+
+.assigned-runs-empty {
+    background: #101d16;
+    border: 1px solid #20382a;
+    border-radius: 14px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.assigned-runs-empty > i {
+    display: block;
+    color: #55a879;
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.assigned-runs-empty h5 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.assigned-runs-empty p {
+    color: #9baaa0;
+    margin-bottom: 0;
+}
+
+/* Loading */
+
+.assigned-runs-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 14px;
+    color: #aab8ae;
+}
+
+/* Error message */
+
+.assigned-runs-page .alert {
+    border-radius: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .assigned-runs-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .assigned-run-details {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .assigned-runs-page {
+        padding: 4px 0;
+    }
+
+    .assigned-runs-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .assigned-runs-header h2 {
+        font-size: 23px;
+    }
+
+    .assigned-runs-summary {
+        gap: 10px;
+    }
+
+    .assigned-summary-card {
+        padding: 15px;
+        min-height: 105px;
+    }
+
+    .assigned-summary-card strong {
+        font-size: 24px;
+    }
+
+    .assigned-runs-filters {
+        gap: 8px;
+    }
+
+    .assigned-filter-button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .assigned-run-card {
+        padding: 17px;
+    }
+
+    .assigned-run-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}

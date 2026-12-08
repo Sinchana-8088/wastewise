@@ -1,0 +1,430 @@
+
+.citizen-complaints-page {
+    color: #e5f3e9;
+}
+
+.citizen-complaints-eyebrow {
+    color: #39bd78;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.citizen-complaints-title {
+    margin: 9px 0;
+    color: #f0f7f2;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.citizen-complaints-subtitle {
+    margin: 0;
+    color: #91a99a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.citizen-complaints-refresh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid rgba(57, 189, 120, 0.3);
+    border-radius: 9px;
+    background: rgba(57, 189, 120, 0.08);
+    color: #65d99a;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.citizen-complaints-refresh:hover {
+    background: rgba(57, 189, 120, 0.16);
+}
+
+.citizen-complaints-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.citizen-complaints-spin {
+    display: inline-block;
+    animation: citizenComplaintSpin 1s linear infinite;
+}
+
+@keyframes citizenComplaintSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Summary cards */
+
+.citizen-complaint-stat-card {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 13px;
+    background: #101d16;
+}
+
+.citizen-complaint-stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(57, 189, 120, 0.12);
+    color: #65d99a;
+    font-size: 23px;
+}
+
+.citizen-complaint-stat-icon.progress-icon {
+    background: rgba(235, 177, 76, 0.12);
+    color: #e9bd65;
+}
+
+.citizen-complaint-stat-icon.resolved-icon {
+    background: rgba(67, 164, 222, 0.12);
+    color: #75c3ee;
+}
+
+.citizen-complaint-stat-card span {
+    color: #91a99a;
+    font-size: 12px;
+}
+
+.citizen-complaint-stat-card h3 {
+    margin: 5px 0 0;
+    color: #f0f7f2;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+/* Main cards */
+
+.citizen-complaints-card {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    background: #101d16;
+}
+
+.citizen-complaints-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.citizen-complaints-section-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(57, 189, 120, 0.12);
+    color: #65d99a;
+    font-size: 23px;
+}
+
+.citizen-complaints-section-icon.history-icon {
+    background: rgba(67, 164, 222, 0.12);
+    color: #75c3ee;
+}
+
+.citizen-complaints-section-heading h5 {
+    margin: 0 0 5px;
+    color: #f0f7f2;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.citizen-complaints-section-heading p {
+    margin: 0;
+    color: #91a99a;
+    font-size: 12px;
+}
+
+/* Form */
+
+.citizen-complaint-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #d8e8dd;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.citizen-complaint-label span {
+    color: #ed7777;
+}
+
+.citizen-complaint-input {
+    min-height: 45px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background-color: #0b1810;
+    color: #e5f3e9;
+    font-size: 13px;
+}
+
+.citizen-complaint-input:focus {
+    border-color: #39bd78;
+    background-color: #0b1810;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(57, 189, 120, 0.12);
+}
+
+.citizen-complaint-input:disabled {
+    opacity: 0.6;
+}
+
+.citizen-complaint-input::placeholder {
+    color: #72877a;
+}
+
+.citizen-complaint-input option {
+    background: #101d16;
+    color: #e5f3e9;
+}
+
+.citizen-complaint-textarea {
+    min-height: 125px;
+    resize: vertical;
+    padding: 13px;
+}
+
+.citizen-complaint-character-count {
+    margin-top: 6px;
+    color: #819889;
+    font-size: 10px;
+    text-align: right;
+}
+
+.citizen-complaint-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid #168b55;
+    border-radius: 8px;
+    background: #168b55;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.citizen-complaint-submit:hover {
+    border-color: #1da567;
+    background: #1da567;
+}
+
+.citizen-complaint-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.citizen-complaint-error,
+.citizen-complaint-success {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.citizen-complaint-error {
+    border: 1px solid rgba(239, 91, 91, 0.25);
+    background: rgba(239, 91, 91, 0.09);
+    color: #f18c8c;
+}
+
+.citizen-complaint-success {
+    border: 1px solid rgba(57, 189, 120, 0.25);
+    background: rgba(57, 189, 120, 0.09);
+    color: #72dda0;
+}
+
+/* Complaint history */
+
+.citizen-complaint-history {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.citizen-complaint-history-item {
+    padding: 17px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    background: #0b1810;
+}
+
+.citizen-complaint-history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.citizen-complaint-id {
+    color: #79a58b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.citizen-complaint-history-top h6 {
+    margin: 6px 0 0;
+    color: #e5f3e9;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.citizen-complaint-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.citizen-complaint-status.submitted {
+    background: rgba(226, 176, 76, 0.12);
+    color: #e8bd6d;
+}
+
+.citizen-complaint-status.in-progress {
+    background: rgba(70, 157, 222, 0.13);
+    color: #80c5ee;
+}
+
+.citizen-complaint-status.resolved {
+    background: rgba(57, 189, 120, 0.13);
+    color: #65d99a;
+}
+
+.citizen-complaint-description {
+    margin: 14px 0;
+    color: #b2c7b9;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.citizen-complaint-date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+    color: #82998b;
+    font-size: 10px;
+}
+
+.citizen-complaint-date span {
+    color: #a9bdb0;
+    font-weight: 600;
+}
+
+.citizen-complaint-resolution {
+    margin-top: 15px;
+    padding: 13px;
+    border-left: 3px solid #39bd78;
+    border-radius: 5px;
+    background: rgba(57, 189, 120, 0.08);
+}
+
+.citizen-complaint-resolution strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #65d99a;
+    font-size: 11px;
+}
+
+.citizen-complaint-resolution p {
+    margin: 0;
+    color: #b8d0c0;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* Empty and loading states */
+
+.citizen-complaints-message,
+.citizen-complaints-empty {
+    padding: 40px 15px;
+    color: #91a99a;
+    text-align: center;
+}
+
+.citizen-complaints-message p {
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.citizen-complaints-empty-icon {
+    color: #4a8b65;
+    font-size: 38px;
+}
+
+.citizen-complaints-empty h5 {
+    margin: 12px 0 8px;
+    color: #e5f3e9;
+    font-size: 16px;
+}
+
+.citizen-complaints-empty p {
+    max-width: 430px;
+    margin: 0 auto;
+    color: #91a99a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .citizen-complaints-title {
+        font-size: 21px;
+    }
+
+    .citizen-complaints-card {
+        padding: 18px !important;
+    }
+
+    .citizen-complaint-stat-card {
+        min-height: 85px;
+        padding: 14px;
+    }
+
+    .citizen-complaint-history-item {
+        padding: 13px;
+    }
+
+    .citizen-complaint-history-top {
+        flex-direction: column;
+    }
+
+    .citizen-complaint-status {
+        align-self: flex-start;
+    }
+
+    .citizen-complaint-submit {
+        width: 100%;
+    }
+
+}

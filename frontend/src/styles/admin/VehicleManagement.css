@@ -1,0 +1,342 @@
+
+.vehicle-management-page {
+    padding: 28px;
+    color: #e8f0eb;
+}
+
+.vehicle-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.vehicle-eyebrow {
+    color: #83bd9b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.vehicle-page-header h1 {
+    color: #f2f7f3;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.vehicle-page-header p,
+.vehicle-table-header p {
+    color: #a9bdb0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.vehicle-alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.vehicle-alert-error {
+    background: #482c2c;
+    color: #ffbaba;
+    border: 1px solid #804747;
+}
+
+.vehicle-alert-success {
+    background: #1e4431;
+    color: #b5edc8;
+    border: 1px solid #39734f;
+}
+
+.vehicle-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.vehicle-stat-card {
+    background: #183b2b;
+    border: 1px solid #315844;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vehicle-stat-card span {
+    color: #b5cabc;
+    font-size: 14px;
+}
+
+.vehicle-stat-card strong {
+    color: #ffffff;
+    font-size: 29px;
+}
+
+.vehicle-form-card,
+.vehicle-table-card {
+    background: #173529;
+    border: 1px solid #315844;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.vehicle-form-card h2,
+.vehicle-table-header h2 {
+    color: #f2f7f3;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 22px;
+}
+
+.vehicle-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.vehicle-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vehicle-form-group label {
+    color: #d8e6dc;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vehicle-form-group input,
+.vehicle-form-group select,
+.vehicle-filter-group input,
+.vehicle-filter-group select {
+    width: 100%;
+    background: #10291e;
+    border: 1px solid #456c54;
+    border-radius: 7px;
+    padding: 11px 12px;
+    color: #f2f7f3;
+    outline: none;
+    font-size: 14px;
+}
+
+.vehicle-form-group input:focus,
+.vehicle-form-group select:focus,
+.vehicle-filter-group input:focus,
+.vehicle-filter-group select:focus {
+    border-color: #83bd9b;
+    box-shadow: 0 0 0 2px rgba(131, 189, 155, 0.15);
+}
+
+.vehicle-form-group select option,
+.vehicle-filter-group select option {
+    background: #173529;
+    color: #ffffff;
+}
+
+.vehicle-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.vehicle-primary-button,
+.vehicle-cancel-button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vehicle-primary-button {
+    background: #78b88c;
+    color: #10291e;
+}
+
+.vehicle-primary-button:hover {
+    background: #91cda3;
+}
+
+.vehicle-primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.vehicle-cancel-button {
+    background: #43584a;
+    color: #ffffff;
+}
+
+.vehicle-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.vehicle-table-header h2 {
+    margin-bottom: 7px;
+}
+
+.vehicle-filter-group {
+    display: flex;
+    gap: 10px;
+}
+
+.vehicle-filter-group input {
+    min-width: 210px;
+}
+
+.vehicle-filter-group select {
+    min-width: 145px;
+}
+
+.vehicle-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.vehicle-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.vehicle-table th {
+    background: #214634;
+    color: #c8ddce;
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.vehicle-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #315844;
+    color: #dce9e0;
+    font-size: 13px;
+}
+
+.vehicle-table td strong {
+    color: #ffffff;
+}
+
+.vehicle-table tbody tr:hover {
+    background: rgba(120, 184, 140, 0.06);
+}
+
+.vehicle-status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.vehicle-status-badge.available {
+    background: #24563a;
+    color: #a9edbd;
+}
+
+.vehicle-status-badge.in_use {
+    background: #544722;
+    color: #f5df94;
+}
+
+.vehicle-status-badge.maintenance {
+    background: #593535;
+    color: #ffb3b3;
+}
+
+.vehicle-action-buttons {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.vehicle-edit-button,
+.vehicle-status-button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.vehicle-edit-button {
+    background: #315d78;
+    color: #d4edff;
+}
+
+.vehicle-status-button {
+    background: #68532a;
+    color: #ffedbb;
+}
+
+.vehicle-status-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.vehicle-empty-message {
+    color: #a9bdb0;
+    padding: 25px;
+    text-align: center;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .vehicle-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .vehicle-management-page {
+        padding: 16px;
+    }
+
+    .vehicle-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-stat-grid {
+        gap: 10px;
+    }
+
+    .vehicle-stat-card {
+        padding: 15px;
+    }
+
+    .vehicle-filter-group {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .vehicle-filter-group input,
+    .vehicle-filter-group select {
+        min-width: 0;
+    }
+
+    .vehicle-form-card,
+    .vehicle-table-card {
+        padding: 17px;
+    }
+}

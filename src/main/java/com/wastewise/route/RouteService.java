@@ -1,3 +1,4 @@
+
 package com.wastewise.route;
 
 import java.util.ArrayList;
@@ -5,13 +6,16 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.wastewise.area.Area;
 import com.wastewise.area.AreaRepository;
 import com.wastewise.driver.Driver;
 import com.wastewise.driver.DriverRepository;
+import com.wastewise.schedule.ScheduleRepository;
 import com.wastewise.vehicle.Vehicle;
 import com.wastewise.vehicle.VehicleRepository;
 import com.wastewise.ward.WardRepository;
@@ -25,6 +29,7 @@ public class RouteService {
     private final AreaRepository areaRepository;
     private final VehicleRepository vehicleRepository;
     private final DriverRepository driverRepository;
+    private final ScheduleRepository scheduleRepository;
 
     public RouteService(
             RouteRepository routeRepository,
@@ -32,7 +37,8 @@ public class RouteService {
             WardRepository wardRepository,
             AreaRepository areaRepository,
             VehicleRepository vehicleRepository,
-            DriverRepository driverRepository) {
+            DriverRepository driverRepository,
+            ScheduleRepository scheduleRepository) {
 
         this.routeRepository = routeRepository;
         this.routeAreaRepository = routeAreaRepository;
@@ -40,6 +46,7 @@ public class RouteService {
         this.areaRepository = areaRepository;
         this.vehicleRepository = vehicleRepository;
         this.driverRepository = driverRepository;
+        this.scheduleRepository = scheduleRepository;
     }
 
     // GET ALL ROUTES
@@ -82,10 +89,9 @@ public class RouteService {
         return buildResponse(savedRoute);
     }
 
- // UPDATE ROUTE
+    // UPDATE ROUTE
     @Transactional
-    public RouteResponse updateRoute(
-            Long routeId, RouteRequest request) {
+    public RouteResponse updateRoute(Long routeId, RouteRequest request) {
 
         Route route = findRoute(routeId);
 
@@ -112,29 +118,30 @@ public class RouteService {
 
     // ACTIVATE OR DEACTIVATE ROUTE
     @Transactional
-    public RouteResponse updateRouteStatus(
-            Long routeId, Boolean isActive) {
+    public RouteResponse updateRouteStatus(Long routeId, Boolean isActive) {
 
         Route route = findRoute(routeId);
 
         if (isActive == null) {
-            throw new IllegalArgumentException(
-                    "Route status is required");
+            throw new IllegalArgumentException("Route status is required");
         }
 
         if (isActive) {
-            validateAssignment(route.getWardId(),
+
+            validateAssignment(
+                    route.getWardId(),
                     route.getVehicleId(),
                     route.getDriverId(),
-                    routeId);
+                    routeId
+            );
 
             List<RouteArea> areas =
-                    routeAreaRepository
-                    .findByRouteIdOrderByStopOrderAsc(routeId);
+                    routeAreaRepository.findByRouteIdOrderByStopOrderAsc(routeId);
 
             if (areas.isEmpty()) {
                 throw new IllegalArgumentException(
-                        "Add at least one area before activating the route");
+                        "Add at least one area before activating the route"
+                );
             }
         }
 
@@ -143,48 +150,73 @@ public class RouteService {
         return buildResponse(routeRepository.save(route));
     }
 
+    // PERMANENTLY DELETE ROUTE
+    @Transactional
+    public void deleteRoute(Long routeId) {
+
+        // Check whether the route exists
+        Route route = findRoute(routeId);
+
+        // Protect weekly schedules and their associated service-run history
+        boolean hasSchedules = scheduleRepository.existsByRouteId(routeId);
+
+        if (hasSchedules) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "This route cannot be permanently deleted because it has weekly schedules or service history. Deactivate the route instead."
+            );
+        }
+
+        // Delete associated route-area records first
+        routeAreaRepository.deleteByRouteId(routeId);
+
+        routeAreaRepository.flush();
+
+        // Permanently delete the route
+        routeRepository.delete(route);
+    }
+
     // VALIDATE ROUTE DETAILS
-    private void validateRoute(
-            RouteRequest request, Long currentRouteId) {
+    private void validateRoute(RouteRequest request, Long currentRouteId) {
 
-        if (request.routeName() == null
-                || request.routeName().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Route name is required");
+        if (request.routeName() == null || request.routeName().isBlank()) {
+            throw new IllegalArgumentException("Route name is required");
         }
 
-        if (request.areaIds() == null
-                || request.areaIds().isEmpty()) {
+        if (request.areaIds() == null || request.areaIds().isEmpty()) {
             throw new IllegalArgumentException(
-                    "A route must contain at least one area");
+                    "A route must contain at least one area"
+            );
         }
 
-        Set<Long> uniqueAreaIds =
-                new HashSet<>(request.areaIds());
+        Set<Long> uniqueAreaIds = new HashSet<>(request.areaIds());
 
         if (uniqueAreaIds.size() != request.areaIds().size()) {
             throw new IllegalArgumentException(
-                    "Duplicate areas are not allowed in a route");
+                    "Duplicate areas are not allowed in a route"
+            );
         }
 
         validateAssignment(
                 request.wardId(),
                 request.vehicleId(),
                 request.driverId(),
-                currentRouteId);
+                currentRouteId
+        );
 
         for (Long areaId : request.areaIds()) {
 
             Area area = areaRepository.findById(areaId)
                     .orElseThrow(() ->
-                            new IllegalArgumentException(
-                                    "Area not found: " + areaId));
+                            new IllegalArgumentException("Area not found: " + areaId)
+                    );
 
-            if (!area.getWard().getWardId()
-                    .equals(request.wardId())) {
+            if (!area.getWard().getWardId().equals(request.wardId())) {
 
                 throw new IllegalArgumentException(
-                        "All route areas must belong to the selected ward");
+                        "All route areas must belong to the selected ward"
+                );
             }
         }
     }
@@ -197,57 +229,85 @@ public class RouteService {
             Long currentRouteId) {
 
         if (!wardRepository.existsById(wardId)) {
-            throw new IllegalArgumentException(
-                    "Ward not found");
+            throw new IllegalArgumentException("Ward not found");
         }
 
         Vehicle vehicle = vehicleRepository.findById(vehicleId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "Vehicle not found"));
+                        new IllegalArgumentException("Vehicle not found")
+                );
 
         Driver driver = driverRepository.findById(driverId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "Driver not found"));
+                        new IllegalArgumentException("Driver not found")
+                );
 
         if (!"ACTIVE".equals(driver.getEmploymentStatus())) {
             throw new IllegalArgumentException(
-                    "Only active drivers can be assigned");
+                    "Only active drivers can be assigned"
+            );
+        }
+
+        // Prevent assigning one driver to multiple active routes
+        boolean driverAlreadyAssigned;
+
+        if (currentRouteId == null) {
+
+            driverAlreadyAssigned =
+                    routeRepository.existsByDriverIdAndIsActiveTrue(driverId);
+
+        } else {
+
+            driverAlreadyAssigned =
+                    routeRepository.existsByDriverIdAndIsActiveTrueAndRouteIdNot(
+                            driverId,
+                            currentRouteId
+                    );
+        }
+
+        if (driverAlreadyAssigned) {
+            throw new IllegalArgumentException(
+                    "Driver is already assigned to another active route"
+            );
         }
 
         if (!driverId.equals(vehicle.getAssignedDriverId())) {
             throw new IllegalArgumentException(
-                    "Selected driver must be assigned to the selected vehicle");
+                    "Selected driver must be assigned to the selected vehicle"
+            );
         }
 
         if ("MAINTENANCE".equals(vehicle.getVehicleStatus())) {
             throw new IllegalArgumentException(
-                    "Vehicle is currently under maintenance");
+                    "Vehicle is currently under maintenance"
+            );
         }
 
         boolean vehicleAlreadyAssigned;
 
         if (currentRouteId == null) {
+
             vehicleAlreadyAssigned =
-                    routeRepository
-                    .existsByVehicleIdAndIsActiveTrue(vehicleId);
+                    routeRepository.existsByVehicleIdAndIsActiveTrue(vehicleId);
+
         } else {
+
             vehicleAlreadyAssigned =
-                    routeRepository
-                    .existsByVehicleIdAndIsActiveTrueAndRouteIdNot(
-                            vehicleId, currentRouteId);
+                    routeRepository.existsByVehicleIdAndIsActiveTrueAndRouteIdNot(
+                            vehicleId,
+                            currentRouteId
+                    );
         }
 
         if (vehicleAlreadyAssigned) {
             throw new IllegalArgumentException(
-                    "Vehicle is already assigned to another active route");
+                    "Vehicle is already assigned to another active route"
+            );
         }
     }
 
     // SAVE ROUTE AREAS IN STOP ORDER
-    private void saveRouteAreas(
-            Long routeId, List<Long> areaIds) {
+    private void saveRouteAreas(Long routeId, List<Long> areaIds) {
 
         List<RouteArea> routeAreas = new ArrayList<>();
 
@@ -270,32 +330,31 @@ public class RouteService {
 
         return routeRepository.findById(routeId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "Route not found"));
+                        new IllegalArgumentException("Route not found")
+                );
     }
 
     // BUILD API RESPONSE
     private RouteResponse buildResponse(Route route) {
 
         List<RouteArea> routeAreas =
-                routeAreaRepository
-                .findByRouteIdOrderByStopOrderAsc(
-                        route.getRouteId());
+                routeAreaRepository.findByRouteIdOrderByStopOrderAsc(
+                        route.getRouteId()
+                );
 
-        List<RouteAreaResponse> areaResponses =
-                routeAreas.stream()
+        List<RouteAreaResponse> areaResponses = routeAreas.stream()
                 .map(routeArea -> {
 
-                    Area area = areaRepository
-                            .findById(routeArea.getAreaId())
+                    Area area = areaRepository.findById(routeArea.getAreaId())
                             .orElseThrow(() ->
-                                    new IllegalArgumentException(
-                                            "Area not found"));
+                                    new IllegalArgumentException("Area not found")
+                            );
 
                     return new RouteAreaResponse(
                             area.getAreaId(),
                             area.getAreaName(),
-                            routeArea.getStopOrder());
+                            routeArea.getStopOrder()
+                    );
                 })
                 .toList();
 
@@ -307,6 +366,7 @@ public class RouteService {
                 route.getDriverId(),
                 route.getIsActive(),
                 route.getCreatedAt(),
-                areaResponses);
+                areaResponses
+        );
     }
 }
